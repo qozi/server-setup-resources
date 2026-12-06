@@ -1,8 +1,8 @@
 version: latest
-published_at: "20261122"
+published_at: "20261206"
 installer:
   path: installers/latest/server-setup.run
-  sha256: 8f4342306a7057aafc3b56cc5c9cd4c04e22fc110df3c61407e9d4c3629806c1
+  sha256: 36140b47f9c3e76f2368e304969126392f02ba909cb5457df6772127532d0754
 templates:
   path: templates/latest
   manifest: manifest.sha256
