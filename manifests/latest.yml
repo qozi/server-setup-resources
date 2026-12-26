@@ -1,8 +1,8 @@
 version: latest
-published_at: "20261210"
+published_at: "20261226"
 installer:
   path: installers/latest/server-setup.run
-  sha256: 6acbb8e3f889bc64cc58635980a90f7005d163658d8f4cac3a65e488c9c97e89
+  sha256: a447b8c241b08a245f4b39d3d8d6b38483402ead94a472aa5d54c4de97444ada
 templates:
   path: templates/latest
   manifest: manifest.sha256
@@ -43,3 +43,4 @@ templates:
     - sublinkpro.tar.gz
     - tencentdb-agent-memory.tar.gz
     - vaultfleet.tar.gz
+    - vps-steward.tar.gz
