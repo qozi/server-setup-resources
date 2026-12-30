@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16.10-alpine
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_DB: ${AETHER_DB_NAME:?}
+      POSTGRES_USER: ${AETHER_DB_USER:?}
+      POSTGRES_PASSWORD: ${AETHER_DB_PASSWORD:?}
+    volumes:
+      - ./storage/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AETHER_DB_USER:-aether} -d ${AETHER_DB_NAME:-aether}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.12-alpine
+    command:
+      - /bin/sh
+      - /usr/local/share/steward/redis-entrypoint.sh
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    volumes:
+      - ./storage/redis:/data
+      - ./storage/redis-entrypoint.sh:/usr/local/share/steward/redis-entrypoint.sh:ro
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+  aether:
+    image: ghcr.io/fawney19/aether:0.7.20
+    environment:
+      TZ: Asia/Shanghai
+      APP_PORT: "8084"
+      DATABASE_URL: ${AETHER_DATABASE_URL:?}
+      REDIS_URL: ${AETHER_REDIS_URL:?}
+      AETHER_RUNTIME_BACKEND: redis
+      AETHER_UPDATE_STRATEGY: manual
+      AETHER_GATEWAY_AUTO_PREPARE_DATABASE: ${AETHER_GATEWAY_AUTO_PREPARE_DATABASE:-true}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
+      API_KEY_PREFIX: ${API_KEY_PREFIX:-sk}
+      RUST_LOG: ${RUST_LOG:-aether_gateway=info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/opt/aether/current/bin/aether-gateway", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    expose: ["8084"]

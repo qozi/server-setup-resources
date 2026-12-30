@@ -1,0 +1,111 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: PENPOT_SECRET_KEY
+    label: 主加密密钥
+    group: security
+    type: password
+    description: 安装器留空时生成 64 字节随机值；重装/更新时须保留原值。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: PENPOT_FLAGS
+    label: PENPOT_FLAGS
+    group: basic
+    type: string
+    description: 私有部署：关闭公开注册和邮件发送，保留安全 Cookie 与 CLI 管理入口。
+    default: enable-login-with-password disable-registration disable-email-verification disable-smtp enable-prepl-server enable-admin-console enable-mcp
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PENPOT_PUBLIC_URI
+    label: PENPOT_PUBLIC_URI
+    group: basic
+    type: string
+    description: 必须填写最终 HTTPS 域名；容器和 Nginx 之间仍使用 HTTP。
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: penpot-frontend
+    container: 8080
+    default: 29001
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - penpot-postgres
+    defaults:
+      database: penpot
+      tls_mode: disable
+      username: penpot
+    env:
+      PENPOT_DATABASE_PASSWORD: '{{ password }}'
+      PENPOT_DATABASE_USERNAME: '{{ username }}'
+      PENPOT_DB_HOST: '{{ host }}'
+      PENPOT_DB_NAME: '{{ database }}'
+      PENPOT_DB_PORT: '{{ port }}'
+    bundled_env: {}
+  - id: cache
+    kinds:
+      - redis
+    required: true
+    bundled_services:
+      - penpot-valkey
+    defaults: {}
+    env:
+      PENPOT_REDIS_URI: '{{ redis_url }}'
+    bundled_env:
+      VALKEY_PASSWORD: '{{ password }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

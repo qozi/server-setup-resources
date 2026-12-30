@@ -1,0 +1,8 @@
+name: CPA Manager Plus
+description: CLIProxyAPI 管理控制台（独立连接外部 CLIProxyAPI）
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

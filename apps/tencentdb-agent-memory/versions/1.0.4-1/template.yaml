@@ -1,0 +1,235 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: MEMORY_LLM_API_KEY
+    label: 记忆模型 API Key
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_UPSTREAM_API_KEY
+    label: 上游模型 API Key
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: KNOWLEDGE_SERVICE_KEY
+    label: Knowledge 服务密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: PROXY_ADMIN_API_KEY
+    label: Proxy 管理密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: MEMORY_CORE_ADMIN_USERNAME
+    label: MEMORY_CORE_ADMIN_USERNAME
+    group: basic
+    type: string
+    description: ""
+    default: admin
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MEMORY_HUB_PROXY_PUBLIC_URL
+    label: MEMORY_HUB_PROXY_PUBLIC_URL
+    group: basic
+    type: string
+    description: 填写客户端可达的 Proxy 地址，如 https://memory-api.example.com，不带客户端路径。
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MEMORY_LLM_BASE_URL
+    label: MEMORY_LLM_BASE_URL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MEMORY_LLM_MODEL
+    label: MEMORY_LLM_MODEL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MEMORY_PROMPT_MODE
+    label: MEMORY_PROMPT_MODE
+    group: basic
+    type: string
+    description: code 用于编程和团队协作；chat 用于通用对话。
+    default: code
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_UPSTREAM_URL
+    label: PROXY_UPSTREAM_URL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TDAI_GATEWAY_API_KEY
+    label: TDAI_GATEWAY_API_KEY
+    group: security
+    type: password
+    description: 默认保持为空（关闭状态），按需填写；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: true
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: panel
+    service: memory-hub
+    container: 8125
+    default: 28125
+    protocol: tcp
+    web: true
+  - id: proxy
+    service: proxy
+    container: 8096
+    default: 28096
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

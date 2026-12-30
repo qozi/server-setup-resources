@@ -1,0 +1,121 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: DBX_PASSWORD
+    label: DBX_PASSWORD
+    group: security
+    type: password
+    description: Web 登录密码由安装器自动生成，请勿在模板中预置真实密码。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: DBX_PUBLIC_BASE_PATH
+    label: DBX_PUBLIC_BASE_PATH
+    group: basic
+    type: string
+    description: 反向代理到子路径时填写对应路径，例如 /dbx；根路径保持 /。
+    default: /
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DBX_WEB_MCP_ALLOWED_HOSTS
+    label: DBX_WEB_MCP_ALLOWED_HOSTS
+    group: basic
+    type: string
+    description: MCP 客户端实际访问的 Host，不含协议和路径；非默认端口需包含端口，多项使用逗号分隔。
+    default: dbx.example.com
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DBX_WEB_MCP_TOKEN
+    label: DBX_WEB_MCP_TOKEN
+    group: security
+    type: password
+    description: MCP Bearer Token 由安装器自动生成，请勿在模板中预置真实密钥。 网页密码与接口令牌承担不同鉴权职责，不应共用或移除其中任一项。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: 容器时区。
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: dbx
+    container: 4224
+    default: 24224
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

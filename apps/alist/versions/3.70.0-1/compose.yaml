@@ -1,0 +1,20 @@
+services:
+  alist-server:
+    image: xhofe/alist:v3.70.0
+    environment:
+      TZ: Asia/Shanghai
+      PUID: "0"
+      PGID: "0"
+      UMASK: "022"
+      RUN_ARIA2: ${RUN_ARIA2:-false}
+    volumes:
+      - ./storage/data:/opt/alist/data
+      - ./storage/logs:/opt/alist/data/log
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:5244/ > /dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: always
+    expose: ["5244"]

@@ -1,0 +1,60 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: STEWARD_PUBLIC_URL
+    label: STEWARD_PUBLIC_URL
+    group: basic
+    type: string
+    description: 填写用户和节点实际访问的 HTTPS 地址，例如 https://steward.example.com。
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: STEWARD_TRUSTED_PROXIES
+    label: STEWARD_TRUSTED_PROXIES
+    group: basic
+    type: string
+    description: 同机反向代理通过 Docker 网桥连接时的默认可信来源；可缩小为实际代理 IP。
+    default: 172.16.0.0/12,127.0.0.1
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: steward
+    container: 8080
+    default: 28808
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

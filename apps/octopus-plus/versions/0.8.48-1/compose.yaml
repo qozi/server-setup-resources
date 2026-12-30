@@ -1,0 +1,11 @@
+services:
+  octopus-plus:
+    image: hureru/octopus:v0.8.48
+    environment:
+      TZ: Asia/Shanghai
+      OCTOPUS_DATABASE_TYPE: ${OCTOPUS_DATABASE_TYPE:-sqlite}
+      OCTOPUS_DATABASE_PATH: ${OCTOPUS_DATABASE_PATH:-data/data.db}
+    volumes:
+      - ./storage/data:/app/data
+    restart: unless-stopped
+    expose: ["8080"]

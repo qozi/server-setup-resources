@@ -1,0 +1,44 @@
+{
+  "server": {"host": "0.0.0.0", "port": 8096, "forwardTimeoutMs": 600000},
+  "upstream": {},
+  "log": {"file": "", "level": "info", "backend": "console"},
+  "tdai": {
+    "enabled": true,
+    "endpoint": "http://memory-core:8420",
+    "serviceId": "default",
+    "memory": {
+      "enabled": true,
+      "inject": true,
+      "writeL0": true,
+      "recallL1": true,
+      "injectL2L3": true
+    }
+  },
+  "skill": {"endpoint": "http://memory-core:8420", "serviceId": "default"},
+  "knowledge": {"enabled": true, "endpoint": "http://memory-core:8420", "serviceId": "default"},
+  "auth": {"enabled": true, "url": "http://memory-core:8420", "timeoutMs": 5000},
+  "sessionInit": {
+    "enabled": true,
+    "maxRetries": 3,
+    "injectAgentContext": true,
+    "injectTaskContext": true,
+    "defaultTaskId": "default",
+    "headerAutoSelect": {
+      "enabled": true,
+      "teamHeader": "x-team-id",
+      "agentHeader": "x-agent-id",
+      "taskHeader": "x-task-id",
+      "onMismatch": "form"
+    }
+  },
+  "injection": {"enabled": true, "injectors": ["skill", "knowledge", "tdai-memory"]},
+  "storage": {
+    "enabled": true,
+    "backend": "sqlite",
+    "sqlite": {"dbPath": "/data/tdai-memory-proxy/proxy.db"},
+    "fs": {"fsRoot": "/data/tdai-memory-proxy/state"}
+  },
+  "costGuard": {"enabled": false},
+  "clickhouse": {"enabled": false},
+  "redis": {"enabled": false}
+}

@@ -1,0 +1,85 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: CLIPROXYAPI_API_KEY
+    label: 请求认证 API Key
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: CLIPROXYAPI_MANAGEMENT_KEY
+    label: 远程管理密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: CLIPROXYAPI_ALLOW_REMOTE
+    label: 允许远程管理
+    group: basic
+    type: boolean
+    description: 默认 false；经 Docker 端口映射访问管理面板时来源 IP 非 localhost，需远程管理时设为 true 并配合访问控制
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: cliproxyapi
+    container: 8317
+    default: 18317
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

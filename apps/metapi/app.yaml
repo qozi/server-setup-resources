@@ -1,0 +1,8 @@
+name: MetAPI
+description: 多账号签到与接口聚合代理服务
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

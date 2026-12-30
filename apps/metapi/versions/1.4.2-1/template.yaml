@@ -1,0 +1,141 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: ACCOUNT_CREDENTIAL_SECRET
+    label: 账号凭据加密密钥
+    group: security
+    type: password
+    description: 用于加密保存上游账号凭证，必须填写至少 32 字节的随机值，且不能复用 AUTH_TOKEN。 此密钥影响已有凭据解密，轮换前须确认迁移方案，不能随部署更新而任意重置。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: AUTH_TOKEN
+    label: AUTH_TOKEN
+    group: security
+    type: password
+    description: 管理后台登录令牌，必须修改为高强度私密值。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: BALANCE_REFRESH_CRON
+    label: BALANCE_REFRESH_CRON
+    group: basic
+    type: string
+    description: ""
+    default: 0 * * * *
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CHECKIN_CRON
+    label: CHECKIN_CRON
+    group: basic
+    type: string
+    description: ""
+    default: 0 8 * * *
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_TOKEN
+    label: PROXY_TOKEN
+    group: security
+    type: password
+    description: 下游客户端调用 /v1/* 时使用的 Bearer 令牌，必须修改为高强度私密值。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: metapi
+    container: 4000
+    default: 14000
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

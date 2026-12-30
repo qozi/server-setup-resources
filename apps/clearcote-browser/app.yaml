@@ -1,0 +1,7 @@
+name: Clearcote Browser
+description: 指纹隔离无头浏览器 CDP 控制服务（仅 amd64）
+category: tools
+icon: ""
+website: ""
+architectures:
+  - amd64

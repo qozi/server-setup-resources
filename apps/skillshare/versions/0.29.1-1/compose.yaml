@@ -1,0 +1,16 @@
+services:
+  skillshare:
+    image: ghcr.io/runkids/skillshare:0.29.1
+    user: "10001:10001"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ./storage/home:/home/skillshare
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:19420/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    expose: ["19420"]

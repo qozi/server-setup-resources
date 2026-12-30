@@ -1,0 +1,245 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: MYSQL_SERVICE_DB_NAME
+    label: 内置 MySQL 数据库名
+    group: basic
+    type: string
+    description: ""
+    default: nacos
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MYSQL_SERVICE_USER
+    label: 内置 MySQL 应用用户名
+    group: basic
+    type: string
+    description: ""
+    default: nacos
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MYSQL_SERVICE_PASSWORD
+    label: 内置 MySQL 应用密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: MYSQL_ROOT_PASSWORD
+    label: MySQL Root 初始密码
+    group: security
+    type: password
+    description: 只在空数据目录的首次初始化时生效，修改 .env 不会更改现有数据库密码。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: NACOS_AUTH_TOKEN
+    label: JWT 认证密钥（Base64 兼容十六进制串）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: NACOS_AUTH_IDENTITY_KEY
+    label: 服务端身份标识键
+    group: basic
+    type: string
+    description: ""
+    default: serverIdentity
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: NACOS_AUTH_IDENTITY_VALUE
+    label: 服务端身份标识值
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: JVM_XMN
+    label: JVM_XMN
+    group: basic
+    type: string
+    description: ""
+    default: 256m
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: JVM_XMS
+    label: JVM_XMS
+    group: basic
+    type: string
+    description: ""
+    default: 512m
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: JVM_XMX
+    label: JVM_XMX
+    group: basic
+    type: string
+    description: ""
+    default: 1g
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MYSQL_SERVICE_DB_PARAM
+    label: MYSQL_SERVICE_DB_PARAM
+    group: basic
+    type: string
+    description: Allin 使用隔离的 Compose 网络；Standard 如需 TLS，请按外部数据库要求修改。
+    default: characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: nacos
+    container: 8080
+    default: 28080
+    protocol: tcp
+    web: true
+  - id: http
+    service: nacos
+    container: 8848
+    default: 28848
+    protocol: tcp
+    web: true
+  - id: grpc
+    service: nacos
+    container: 9848
+    default: 29848
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

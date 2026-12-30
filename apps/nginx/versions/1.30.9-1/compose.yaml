@@ -1,0 +1,17 @@
+services:
+  nginx-server:
+    image: nginx:1.30.9-alpine-perl
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./storage/conf/nginx.conf:/etc/nginx/nginx.conf
+      - ./storage/conf/conf.d:/etc/nginx/conf.d
+      - ./storage/conf/tcp.d:/etc/nginx/tcp.d
+      - ./storage/html:/usr/share/nginx/html
+      - ./storage/logs:/var/log/nginx
+      - ./storage/files:/usr/share/nginx/files/
+      - ./storage/ssl:/usr/local/ssl:ro
+      - ./storage/auth:/usr/local/auth
+      - ./storage/fileserver:/usr/local/fileserver:ro
+    restart: unless-stopped
+    expose: ["80", "443"]

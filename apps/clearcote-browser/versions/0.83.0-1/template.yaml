@@ -1,0 +1,172 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: CC_FINGERPRINT
+    label: 浏览器指纹种子
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 16
+      encoding: hex
+  - key: CLEARCOTE_LICENSE_KEY
+    label: 许可证密钥（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_ACCEPT_LANGUAGE
+    label: CC_ACCEPT_LANGUAGE
+    group: basic
+    type: string
+    description: ""
+    default: zh-CN,zh
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_BRAND
+    label: CC_BRAND
+    group: basic
+    type: string
+    description: ""
+    default: Chrome
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_PLATFORM
+    label: CC_PLATFORM
+    group: basic
+    type: string
+    description: 浏览器身份配置。CC_PLATFORM 仅控制对外呈现的身份，不是容器镜像架构。 linux、windows、macos、android 分别呈现对应系统身份，不改变镜像架构。 Chrome 与 Edge 为可选品牌，影响浏览器身份标识，不…
+    default: linux
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_TIMEZONE
+    label: CC_TIMEZONE
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_TLS_PROFILE
+    label: CC_TLS_PROFILE
+    group: basic
+    type: string
+    description: match-persona 使握手特征匹配浏览器身份，不是服务端 HTTPS 证书开关。
+    default: match-persona
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CC_VERSION
+    label: CC_VERSION
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: cdp
+    service: clearcote-browser
+    container: 9222
+    default: 29222
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+  docker: ""
+  compose: ""
+proxy: false

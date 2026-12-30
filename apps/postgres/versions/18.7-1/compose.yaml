@@ -1,0 +1,19 @@
+services:
+  postgres-server:
+    image: postgres:18.7-alpine
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - ./storage/conf/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./storage/data:/var/lib/postgresql
+      - ./storage/logs:/var/log/postgresql
+      - ./storage/init:/docker-entrypoint-initdb.d
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped

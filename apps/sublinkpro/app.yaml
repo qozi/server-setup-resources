@@ -1,0 +1,8 @@
+name: Sublink Pro
+description: 订阅转换与链接管理平台
+category: tools
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

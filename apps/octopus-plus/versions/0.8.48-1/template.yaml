@@ -1,0 +1,60 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: OCTOPUS_DATABASE_PATH
+    label: OCTOPUS_DATABASE_PATH
+    group: basic
+    type: string
+    description: SQLite 使用容器内路径，默认文件保存在宿主机 storage/data/data.db。 MySQL 示例：user:password@tcp(db.example.com:3306)/octopus PostgreSQL 示例：po…
+    default: data/data.db
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: OCTOPUS_DATABASE_TYPE
+    label: OCTOPUS_DATABASE_TYPE
+    group: basic
+    type: string
+    description: 存储类型可选 sqlite（默认）、mysql、postgres；切换类型不会迁移已有数据。
+    default: sqlite
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: octopus-plus
+    container: 8080
+    default: 28081
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

@@ -1,0 +1,8 @@
+name: Penpot
+description: 支持内置或已有 PostgreSQL 与 Valkey/Redis 的开源设计协作平台
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

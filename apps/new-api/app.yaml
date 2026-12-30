@@ -1,0 +1,8 @@
+name: New API
+description: 支持内置或已有 PostgreSQL 与 Redis 的 AI 模型接口网关
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

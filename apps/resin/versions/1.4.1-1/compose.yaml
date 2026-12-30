@@ -1,0 +1,21 @@
+services:
+  resin:
+    image: ghcr.io/resinat/resin:1.4.1
+    environment:
+      TZ: Asia/Shanghai
+      RESIN_ADMIN_TOKEN: ${RESIN_ADMIN_TOKEN:?}
+      RESIN_PROXY_TOKEN: ${RESIN_PROXY_TOKEN:?}
+      RESIN_LISTEN_ADDRESS: 0.0.0.0
+      RESIN_PORT: "2260"
+    volumes:
+      - ./storage/cache:/var/cache/resin
+      - ./storage/state:/var/lib/resin
+      - ./storage/logs:/var/log/resin
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2260/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+    expose: ["2260"]

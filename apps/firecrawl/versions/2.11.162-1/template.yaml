@@ -1,0 +1,483 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: POSTGRES_HOST
+    label: 内置 PostgreSQL 主机
+    group: basic
+    type: string
+    description: ""
+    default: nuq-postgres
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: true
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: POSTGRES_PORT
+    label: 内置 PostgreSQL 端口
+    group: basic
+    type: port
+    description: ""
+    default: "5432"
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: true
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: POSTGRES_USER
+    label: 内置 PostgreSQL 用户
+    group: basic
+    type: string
+    description: ""
+    default: postgres
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: POSTGRES_DB
+    label: 内置 PostgreSQL 数据库名
+    group: basic
+    type: string
+    description: ""
+    default: postgres
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: POSTGRES_PASSWORD
+    label: 内置 PostgreSQL 密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: REDIS_PASSWORD
+    label: 内置 Redis 密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: RABBITMQ_PASSWORD
+    label: RabbitMQ 密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: OPENAI_API_KEY
+    label: OpenAI API Key（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_PASSWORD
+    label: 出站代理密码（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: ALLOW_LOCAL_WEBHOOKS
+    label: ALLOW_LOCAL_WEBHOOKS
+    group: basic
+    type: boolean
+    description: Playwright 安全与带宽设置。允许本地地址会降低 SSRF 防护，仅在明确需要时开启。 ALLOW_LOCAL_WEBHOOKS=false 不放开本地回调地址；BLOCK_MEDIA=true 会屏蔽媒体资源。
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: BLOCK_MEDIA
+    label: BLOCK_MEDIA
+    group: basic
+    type: boolean
+    description: ""
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: BROWSER_POOL_SIZE
+    label: BROWSER_POOL_SIZE
+    group: basic
+    type: string
+    description: ""
+    default: "5"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: CRAWL_CONCURRENT_REQUESTS
+    label: CRAWL_CONCURRENT_REQUESTS
+    group: basic
+    type: string
+    description: ""
+    default: "10"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HARNESS_STARTUP_TIMEOUT_MS
+    label: HARNESS_STARTUP_TIMEOUT_MS
+    group: basic
+    type: string
+    description: ""
+    default: "60000"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: LOGGING_LEVEL
+    label: LOGGING_LEVEL
+    group: basic
+    type: string
+    description: ""
+    default: INFO
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MAX_CONCURRENT_JOBS
+    label: MAX_CONCURRENT_JOBS
+    group: basic
+    type: string
+    description: ""
+    default: "5"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MODEL_EMBEDDING_NAME
+    label: MODEL_EMBEDDING_NAME
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: MODEL_NAME
+    label: MODEL_NAME
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: NUM_WORKERS_PER_QUEUE
+    label: NUM_WORKERS_PER_QUEUE
+    group: basic
+    type: string
+    description: ""
+    default: "8"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: OPENAI_BASE_URL
+    label: OPENAI_BASE_URL
+    group: basic
+    type: string
+    description: ""
+    default: https://api.openai.com/v1
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_SERVER
+    label: PROXY_SERVER
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: PROXY_USERNAME
+    label: PROXY_USERNAME
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: RABBITMQ_USER
+    label: RABBITMQ_USER
+    group: basic
+    type: string
+    description: ""
+    default: firecrawl
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SELF_HOSTED_WEBHOOK_URL
+    label: SELF_HOSTED_WEBHOOK_URL
+    group: basic
+    type: string
+    description: 可选自托管 Webhook 地址。
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: firecrawl
+    container: 3002
+    default: 23002
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

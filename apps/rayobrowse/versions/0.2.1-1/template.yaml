@@ -1,0 +1,44 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: STEALTH_BROWSER_API_KEY
+    label: STEALTH_BROWSER_API_KEY
+    group: security
+    type: password
+    description: 安装时自动生成。客户端请求需通过 x-api-key 请求头携带此密钥。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: cdp
+    service: rayobrowse
+    container: 9222
+    default: 29223
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

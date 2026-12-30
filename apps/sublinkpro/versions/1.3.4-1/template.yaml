@@ -1,0 +1,281 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: SUBLINK_ADMIN_PASSWORD
+    label: 管理员初始密码
+    group: security
+    type: password
+    description: 初始管理员密码，仅首次启动时生效。 请修改为高强度密码，不要提交真实密码到公开仓库。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: SUBLINK_JWT_SECRET
+    label: JWT 密钥（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_API_ENCRYPTION_KEY
+    label: API 加密密钥（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_ADMIN_PASSWORD_REST
+    label: SUBLINK_ADMIN_PASSWORD_REST
+    group: security
+    type: password
+    description: 可选：设置后每次启动都会重置管理员密码，平时应保持为空。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_CAPTCHA_MODE
+    label: SUBLINK_CAPTCHA_MODE
+    group: basic
+    type: string
+    description: 验证码模式使用上游数字枚举，当前沿用默认编号 2；具体编号含义须按所用镜像核对。 本仓库未声明完整枚举表，不把未知编号解释为关闭或启用，以免误削弱登录防护。
+    default: "2"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_DSN
+    label: SUBLINK_DSN
+    group: basic
+    type: string
+    description: 可选：数据库 DSN，留空时使用 /app/db/sublink.db SQLite 数据库。 示例：sqlite:///app/db/sublink.db 示例：mysql://user:pass@tcp(mysql:3306)/subl…
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_EXPIRE_DAYS
+    label: SUBLINK_EXPIRE_DAYS
+    group: basic
+    type: string
+    description: ""
+    default: "14"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_LOGIN_BAN_DURATION
+    label: SUBLINK_LOGIN_BAN_DURATION
+    group: basic
+    type: string
+    description: ""
+    default: "10"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_LOGIN_FAIL_COUNT
+    label: SUBLINK_LOGIN_FAIL_COUNT
+    group: basic
+    type: string
+    description: ""
+    default: "5"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_LOGIN_FAIL_WINDOW
+    label: SUBLINK_LOGIN_FAIL_WINDOW
+    group: basic
+    type: string
+    description: ""
+    default: "1"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_LOG_LEVEL
+    label: SUBLINK_LOG_LEVEL
+    group: basic
+    type: string
+    description: ""
+    default: info
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_TRUSTED_PROXIES
+    label: SUBLINK_TRUSTED_PROXIES
+    group: basic
+    type: string
+    description: 反向代理可信地址，逗号分隔。 可信地址会影响客户端来源判断，范围应匹配真实代理，不能把任意来源视为可信。
+    default: 127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SUBLINK_WEB_BASE_PATH
+    label: SUBLINK_WEB_BASE_PATH
+    group: basic
+    type: string
+    description: 可选：前端管理入口路径，例如 /admin；API 和订阅路径不受影响。
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: 容器时区。
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: sublinkpro
+    container: 8000
+    default: 18093
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

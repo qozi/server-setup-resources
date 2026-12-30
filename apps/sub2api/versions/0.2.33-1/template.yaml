@@ -1,0 +1,566 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: TOTP_ENCRYPTION_KEY
+    label: TOTP 双因素加密密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: ADMIN_PASSWORD
+    label: 管理员初始密码（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: UPDATE_GITHUB_TOKEN
+    label: GitHub 更新令牌（可选）
+    group: security
+    type: password
+    description: 更新检查可选 GitHub Token。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: ADMIN_EMAIL
+    label: ADMIN_EMAIL
+    group: basic
+    type: string
+    description: ""
+    default: admin@sub2api.local
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DATABASE_CONN_MAX_IDLE_TIME_MINUTES
+    label: DATABASE_CONN_MAX_IDLE_TIME_MINUTES
+    group: basic
+    type: string
+    description: ""
+    default: "5"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DATABASE_CONN_MAX_LIFETIME_MINUTES
+    label: DATABASE_CONN_MAX_LIFETIME_MINUTES
+    group: basic
+    type: string
+    description: ""
+    default: "30"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DATABASE_MAX_IDLE_CONNS
+    label: DATABASE_MAX_IDLE_CONNS
+    group: basic
+    type: string
+    description: ""
+    default: "10"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DATABASE_MAX_OPEN_CONNS
+    label: DATABASE_MAX_OPEN_CONNS
+    group: basic
+    type: string
+    description: ""
+    default: "50"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: ENABLE_SERVER_TIMING
+    label: ENABLE_SERVER_TIMING
+    group: basic
+    type: boolean
+    description: 管理后台 Server-Timing。
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: GATEWAY_IMAGE_STREAM_DATA_INTERVAL_TIMEOUT
+    label: GATEWAY_IMAGE_STREAM_DATA_INTERVAL_TIMEOUT
+    group: basic
+    type: string
+    description: ""
+    default: "900"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: GATEWAY_IMAGE_STREAM_KEEPALIVE_INTERVAL
+    label: GATEWAY_IMAGE_STREAM_KEEPALIVE_INTERVAL
+    group: basic
+    type: string
+    description: ""
+    default: "10"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: GATEWAY_OPENAI_HTTP2_ALLOW_PROXY_FALLBACK_TO_HTTP1
+    label: GATEWAY_OPENAI_HTTP2_ALLOW_PROXY_FALLBACK_TO_HTTP1
+    group: basic
+    type: boolean
+    description: ""
+    default: "true"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: GATEWAY_OPENAI_HTTP2_ENABLED
+    label: GATEWAY_OPENAI_HTTP2_ENABLED
+    group: basic
+    type: boolean
+    description: ""
+    default: "true"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: GATEWAY_OPENAI_RESPONSE_HEADER_TIMEOUT
+    label: GATEWAY_OPENAI_RESPONSE_HEADER_TIMEOUT
+    group: basic
+    type: string
+    description: ""
+    default: "0"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: JWT_EXPIRE_HOUR
+    label: JWT_EXPIRE_HOUR
+    group: basic
+    type: string
+    description: ""
+    default: "24"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: JWT_SECRET
+    label: JWT_SECRET
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: REDIS_MIN_IDLE_CONNS
+    label: REDIS_MIN_IDLE_CONNS
+    group: basic
+    type: string
+    description: ""
+    default: "10"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: REDIS_POOL_SIZE
+    label: REDIS_POOL_SIZE
+    group: basic
+    type: string
+    description: ""
+    default: "1024"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: REDIS_USERNAME
+    label: REDIS_USERNAME
+    group: basic
+    type: string
+    description: 默认保持为空（关闭状态），按需填写
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: true
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: RUN_MODE
+    label: RUN_MODE
+    group: basic
+    type: string
+    description: 运行模式：standard 为标准业务模式，simple 为简化业务模式，不控制 Compose 依赖选择。
+    default: standard
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP
+    label: SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP
+    group: basic
+    type: boolean
+    description: ""
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS
+    label: SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS
+    group: basic
+    type: boolean
+    description: ""
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SECURITY_URL_ALLOWLIST_ENABLED
+    label: SECURITY_URL_ALLOWLIST_ENABLED
+    group: basic
+    type: boolean
+    description: ""
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SECURITY_URL_ALLOWLIST_UPSTREAM_HOSTS
+    label: SECURITY_URL_ALLOWLIST_UPSTREAM_HOSTS
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SERVER_MODE
+    label: SERVER_MODE
+    group: basic
+    type: string
+    description: 服务运行模式：release 为发布模式，debug 为调试模式，不宜在公网开启调试输出。
+    default: release
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: SETUP_MIGRATION_TIMEOUT_SECONDS
+    label: SETUP_MIGRATION_TIMEOUT_SECONDS
+    group: basic
+    type: string
+    description: 首次初始化迁移超时，0 表示使用程序内置默认值。
+    default: "0"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: 时区。
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: UPDATE_PROXY_URL
+    label: UPDATE_PROXY_URL
+    group: basic
+    type: string
+    description: 更新与定价数据访问代理。
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: sub2api
+    container: 8080
+    default: 8080
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - postgres
+    defaults:
+      database: sub2api
+      tls_mode: disable
+      username: sub2api
+    env:
+      DATABASE_DBNAME: '{{ database }}'
+      DATABASE_HOST: '{{ host }}'
+      DATABASE_PASSWORD: '{{ password }}'
+      DATABASE_PORT: '{{ port }}'
+      DATABASE_USER: '{{ username }}'
+    bundled_env: {}
+  - id: cache
+    kinds:
+      - redis
+    required: true
+    bundled_services:
+      - redis
+    defaults:
+      db: "0"
+    env:
+      REDIS_DB: '{{ db }}'
+      REDIS_HOST: '{{ host }}'
+      REDIS_PASSWORD: '{{ password }}'
+      REDIS_PORT: '{{ port }}'
+    bundled_env: {}
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

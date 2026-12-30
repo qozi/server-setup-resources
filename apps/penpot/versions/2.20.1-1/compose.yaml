@@ -1,0 +1,125 @@
+services:
+  penpot-frontend:
+    image: penpotapp/frontend:2.20.1
+    environment:
+      TZ: Asia/Shanghai
+      PENPOT_PUBLIC_URI: ${PENPOT_PUBLIC_URI:?}
+      PENPOT_FLAGS: ${PENPOT_FLAGS:-enable-login-with-password disable-registration disable-email-verification disable-smtp enable-prepl-server enable-admin-console enable-mcp}
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_BACKEND_URI: http://penpot-backend:6060
+      PENPOT_EXPORTER_URI: http://penpot-exporter:6061
+      PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
+    volumes:
+      - ./storage/assets:/opt/data/assets:ro,z
+    depends_on:
+      - penpot-backend
+      - penpot-exporter
+      - penpot-admin-console
+      - penpot-mcp
+    restart: unless-stopped
+    expose: ["8080"]
+  penpot-backend:
+    image: penpotapp/backend:2.20.1
+    environment:
+      TZ: Asia/Shanghai
+      PENPOT_PUBLIC_URI: ${PENPOT_PUBLIC_URI:?}
+      PENPOT_FLAGS: ${PENPOT_FLAGS:-enable-login-with-password disable-registration disable-email-verification disable-smtp enable-prepl-server enable-admin-console enable-mcp}
+      PENPOT_DATABASE_URI: postgresql://${PENPOT_DB_HOST:?}:${PENPOT_DB_PORT:?}/${PENPOT_DB_NAME:?}
+      PENPOT_DATABASE_USERNAME: ${PENPOT_DATABASE_USERNAME:?}
+      PENPOT_DATABASE_PASSWORD: ${PENPOT_DATABASE_PASSWORD:?}
+      PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY:?}
+      PENPOT_REDIS_URI: ${PENPOT_REDIS_URI:?}
+      PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: "367001600"
+      PENPOT_OBJECTS_STORAGE_BACKEND: fs
+      PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+      PENPOT_TELEMETRY_ENABLED: "false"
+    volumes:
+      - ./storage/assets:/opt/data/assets:z
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+      penpot-valkey:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:6060/readyz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    restart: unless-stopped
+  penpot-admin-console:
+    image: penpotapp/admin-console:2.20.1
+    environment:
+      TZ: Asia/Shanghai
+      PENPOT_PUBLIC_URI: ${PENPOT_PUBLIC_URI:?}
+      PENPOT_FLAGS: ${PENPOT_FLAGS:-enable-login-with-password disable-registration disable-email-verification disable-smtp enable-prepl-server enable-admin-console enable-mcp}
+      PENPOT_DATABASE_URI: postgresql://${PENPOT_DB_HOST:?}:${PENPOT_DB_PORT:?}/${PENPOT_DB_NAME:?}
+      PENPOT_DATABASE_USERNAME: ${PENPOT_DATABASE_USERNAME:?}
+      PENPOT_DATABASE_PASSWORD: ${PENPOT_DATABASE_PASSWORD:?}
+      PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY:?}
+      PENPOT_INTERNAL_URI: http://penpot-frontend:8080
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  penpot-exporter:
+    image: penpotapp/exporter:2.20.1
+    environment:
+      TZ: Asia/Shanghai
+      PENPOT_PUBLIC_URI: ${PENPOT_PUBLIC_URI:?}
+      PENPOT_FLAGS: ${PENPOT_FLAGS:-enable-login-with-password disable-registration disable-email-verification disable-smtp enable-prepl-server enable-admin-console enable-mcp}
+      PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY:?}
+      PENPOT_INTERNAL_URI: http://penpot-frontend:8080
+      PENPOT_REDIS_URI: ${PENPOT_REDIS_URI:?}
+    depends_on:
+      penpot-valkey:
+        condition: service_healthy
+    restart: unless-stopped
+  penpot-mcp:
+    image: penpotapp/mcp:2.20.1
+    restart: unless-stopped
+  penpot-postgres:
+    image: postgres:15.20-alpine
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_INITDB_ARGS: --data-checksums
+      POSTGRES_DB: ${PENPOT_DB_NAME:?}
+      POSTGRES_USER: ${PENPOT_DATABASE_USERNAME:?}
+      POSTGRES_PASSWORD: ${PENPOT_DATABASE_PASSWORD:?}
+    volumes:
+      - ./storage/postgres:/var/lib/postgresql/data:Z
+    stop_signal: SIGINT
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  penpot-valkey:
+    image: valkey/valkey:8.1.13-alpine
+    command:
+      - valkey-server
+      - --appendonly
+      - yes
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - volatile-lfu
+      - --requirepass
+      - ${VALKEY_PASSWORD:?}
+    volumes:
+      - ./storage/valkey:/data:Z
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${VALKEY_PASSWORD:?}

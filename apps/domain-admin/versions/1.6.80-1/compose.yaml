@@ -1,0 +1,10 @@
+services:
+  domain-admin:
+    image: mouday/domain-admin:v1.6.80
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./storage/database:/app/database
+      - ./storage/logs:/app/logs
+    restart: unless-stopped
+    expose: ["8000"]

@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    environment:
+      TZ: Asia/Shanghai
+      POSTGRES_DB: ${AXONHUB_DB_NAME:?}
+      POSTGRES_USER: ${AXONHUB_DB_USER:?}
+      POSTGRES_PASSWORD: ${AXONHUB_DB_PASSWORD:?}
+    volumes:
+      - ./storage/data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AXONHUB_DB_USER:-axonhub} -d ${AXONHUB_DB_NAME:-axonhub}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  axonhub:
+    image: looplj/axonhub:v1.0.0-rc.6
+    environment:
+      TZ: Asia/Shanghai
+      AXONHUB_DB_DIALECT: postgres
+      AXONHUB_DB_DSN: ${AXONHUB_DB_DSN:?}
+    volumes:
+      - ./storage/conf/config.yml:/app/config.yml:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8090/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    expose: ["8090"]

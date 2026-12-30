@@ -1,0 +1,8 @@
+name: MySQL 8
+description: MySQL 8.4 LTS 关系型数据库服务
+category: database
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

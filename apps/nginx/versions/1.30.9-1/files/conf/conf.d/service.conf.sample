@@ -1,0 +1,63 @@
+
+upstream octafuse_backend {
+    server 172.17.0.1:8787;
+    keepalive 128;
+}
+
+server {
+    listen      443 ssl;
+    http2       on;
+
+    server_name  aihub.qozi.siido.de;
+
+    #charset koi8-r;
+    #access_log  /var/log/nginx/gitlab/host.access.log  main;
+
+    access_log  /var/log/nginx/octafuse.log  main_json buffer=256k flush=5s;
+
+    ssl_certificate      /usr/local/ssl/siido.de_ecc/fullchain.cer;
+    ssl_certificate_key  /usr/local/ssl/siido.de_ecc/siido.de.key;
+
+
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1h;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 50K;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript  image/jpeg image/gif image/png;
+
+
+    location / {
+      proxy_pass http://octafuse_backend;
+
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Forwarded-Host $host;
+
+      # websocket
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection $connection_upgrade;
+
+      # Claude / Web Search / SSE 关键
+      proxy_buffering off;
+      proxy_request_buffering off;
+      proxy_cache off;
+      gzip off;
+
+      proxy_connect_timeout 60s;
+      proxy_send_timeout 300s;
+      proxy_read_timeout 300s;
+      send_timeout 300s;
+
+      client_max_body_size 200m;
+
+    }
+
+}
+

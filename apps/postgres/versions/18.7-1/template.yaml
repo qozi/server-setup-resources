@@ -1,0 +1,44 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: POSTGRES_PASSWORD
+    label: 超级用户初始密码
+    group: security
+    type: password
+    description: 当前值仅为示例，部署前须替换高强度密码，不得提交真实凭据。 只在空数据目录初始化时生效，修改此变量不会自动更新已有数据库密码。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: postgres
+    service: postgres-server
+    container: 5432
+    default: 25432
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

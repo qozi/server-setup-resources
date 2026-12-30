@@ -1,0 +1,26 @@
+services:
+  cpa-manager-plus:
+    image: seakee/cpa-manager-plus:v1.14.14
+    environment:
+      TZ: Asia/Shanghai
+      HTTP_ADDR: 0.0.0.0:18317
+      USAGE_DB_PATH: /data/usage.sqlite
+      CPA_MANAGER_DATA_KEY_PATH: /data/data.key
+      CPA_MANAGER_ADMIN_KEY: ${CPAMP_ADMIN_KEY:?}
+      USAGE_COLLECTOR_MODE: auto
+      USAGE_RESP_QUEUE: usage
+      USAGE_RESP_POP_SIDE: right
+      USAGE_BATCH_SIZE: "100"
+      USAGE_POLL_INTERVAL_MS: "500"
+      USAGE_QUERY_LIMIT: "50000"
+      USAGE_CORS_ORIGINS: '*'
+    volumes:
+      - ./storage/data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:18317/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    expose: ["18317"]

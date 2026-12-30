@@ -1,0 +1,8 @@
+name: Domain Admin
+description: 域名与 SSL 证书到期监控平台
+category: tools
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

@@ -1,0 +1,64 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: RESIN_ADMIN_TOKEN
+    label: RESIN_ADMIN_TOKEN
+    group: security
+    type: password
+    description: 示例令牌不可用于正式部署，真实令牌不能提交，管理与代理令牌应分别生成。 Resin 管理后台令牌，请务必在部署前修改。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: RESIN_PROXY_TOKEN
+    label: RESIN_PROXY_TOKEN
+    group: security
+    type: password
+    description: Resin 代理认证令牌，请务必在部署前修改 如需关闭代理认证，可将其设为空值，但同时需要调整 Compose 中的必填校验；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: web
+    service: resin
+    container: 2260
+    default: 32260
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

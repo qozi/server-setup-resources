@@ -1,0 +1,204 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: ENCRYPTION_KEY
+    label: 数据加密密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: JWT_SECRET_KEY
+    label: JWT 签名密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: ADMIN_EMAIL
+    label: ADMIN_EMAIL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: ADMIN_PASSWORD
+    label: ADMIN_PASSWORD
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: ADMIN_USERNAME
+    label: ADMIN_USERNAME
+    group: basic
+    type: string
+    description: ""
+    default: admin
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: AETHER_GATEWAY_AUTO_PREPARE_DATABASE
+    label: AETHER_GATEWAY_AUTO_PREPARE_DATABASE
+    group: basic
+    type: boolean
+    description: ""
+    default: "true"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: API_KEY_PREFIX
+    label: API_KEY_PREFIX
+    group: basic
+    type: string
+    description: ""
+    default: sk
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: RUST_LOG
+    label: RUST_LOG
+    group: basic
+    type: string
+    description: ""
+    default: aether_gateway=info
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: aether
+    container: 8084
+    default: 28084
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - postgres
+    defaults:
+      database: aether
+      tls_mode: disable
+      username: aether
+    env:
+      AETHER_DATABASE_URL: '{{ postgres_url }}'
+    bundled_env:
+      AETHER_DB_NAME: '{{ database }}'
+      AETHER_DB_PASSWORD: '{{ password }}'
+      AETHER_DB_USER: '{{ username }}'
+  - id: cache
+    kinds:
+      - redis
+    required: true
+    bundled_services:
+      - redis
+    defaults: {}
+    env:
+      AETHER_REDIS_URL: '{{ redis_url }}'
+    bundled_env:
+      REDIS_PASSWORD: '{{ password }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

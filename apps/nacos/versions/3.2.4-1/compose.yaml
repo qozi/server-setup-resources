@@ -1,0 +1,58 @@
+services:
+  nacos:
+    image: nacos/nacos-server:v3.2.4
+    environment:
+      TZ: Asia/Shanghai
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+      SPRING_DATASOURCE_PLATFORM: mysql
+      MYSQL_SERVICE_HOST: mysql
+      MYSQL_SERVICE_PORT: "3306"
+      MYSQL_SERVICE_DB_NAME: ${MYSQL_SERVICE_DB_NAME:-nacos}
+      MYSQL_SERVICE_USER: ${MYSQL_SERVICE_USER:-nacos}
+      MYSQL_SERVICE_PASSWORD: ${MYSQL_SERVICE_PASSWORD:?}
+      MYSQL_SERVICE_DB_PARAM: ${MYSQL_SERVICE_DB_PARAM}
+      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_ADMIN_ENABLE: "true"
+      NACOS_AUTH_CONSOLE_ENABLE: "true"
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN:?}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY:?}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE:?}
+      JVM_XMS: ${JVM_XMS:-512m}
+      JVM_XMX: ${JVM_XMX:-1g}
+      JVM_XMN: ${JVM_XMN:-256m}
+    volumes:
+      - ./storage/data:/home/nacos/data
+      - ./storage/logs:/home/nacos/logs
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8080/v3/console/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    restart: unless-stopped
+    expose: ["8080", "8848"]
+  mysql:
+    image: mysql:8.4.6
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_DATABASE: ${MYSQL_SERVICE_DB_NAME:?}
+      MYSQL_USER: ${MYSQL_SERVICE_USER:?}
+      MYSQL_PASSWORD: ${MYSQL_SERVICE_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./storage/mysql/data:/var/lib/mysql
+      - ./storage/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1 FROM config_info LIMIT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    restart: unless-stopped

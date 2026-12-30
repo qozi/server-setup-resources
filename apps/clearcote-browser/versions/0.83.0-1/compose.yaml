@@ -1,0 +1,24 @@
+services:
+  clearcote-browser:
+    image: teamflatearth/clearcote:sdk-0.83.0
+    platform: linux/amd64
+    init: true
+    environment:
+      CC_PLATFORM: ${CC_PLATFORM:-linux}
+      CC_FINGERPRINT: ${CC_FINGERPRINT:?}
+      CC_BRAND: ${CC_BRAND:-Chrome}
+      CC_ACCEPT_LANGUAGE: ${CC_ACCEPT_LANGUAGE:-zh-CN,zh}
+      CC_TIMEZONE: ${CC_TIMEZONE:-Asia/Shanghai}
+      CC_TLS_PROFILE: ${CC_TLS_PROFILE:-match-persona}
+      CLEARCOTE_LICENSE_KEY: ${CLEARCOTE_LICENSE_KEY}
+      CC_VERSION: ${CC_VERSION:-}
+    volumes:
+      - ./storage/cache:/opt/xdg-cache
+    shm_size: 1g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9222/json/version', timeout=5).read()"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped

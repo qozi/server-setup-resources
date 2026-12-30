@@ -1,0 +1,8 @@
+name: Resin
+description: 代理池与转发网关服务
+category: tools
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

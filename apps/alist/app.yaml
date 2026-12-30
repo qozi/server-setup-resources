@@ -1,0 +1,8 @@
+name: AList
+description: 支持多存储挂载的文件列表程序
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

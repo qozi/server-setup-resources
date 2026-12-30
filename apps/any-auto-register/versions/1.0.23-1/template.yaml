@@ -1,0 +1,56 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: APP_PASSWORD
+    label: APP_PASSWORD
+    group: security
+    type: password
+    description: 当前 Compose 对访问密码做非空校验，留空会拒绝展开，不能作为开放访问开关。 change-me 仅为占位值，部署前须替换高强度密码，且不应提交真实凭据。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: web
+    service: any-auto-register
+    container: 8000
+    default: 18000
+    protocol: tcp
+    web: true
+  - id: novnc
+    service: any-auto-register
+    container: 6080
+    default: 16080
+    protocol: tcp
+    web: false
+  - id: api
+    service: any-auto-register
+    container: 8889
+    default: 18889
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

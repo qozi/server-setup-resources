@@ -1,0 +1,11 @@
+services:
+  steward:
+    image: ghcr.io/qozi/vps-steward:0.1.1
+    environment:
+      TZ: Asia/Shanghai
+      STEWARD_PUBLIC_URL: ${STEWARD_PUBLIC_URL:?}
+      STEWARD_TRUSTED_PROXIES: ${STEWARD_TRUSTED_PROXIES-172.16.0.0/12,127.0.0.1}
+    volumes:
+      - ./storage/data:/data
+    restart: unless-stopped
+    expose: ["8080"]

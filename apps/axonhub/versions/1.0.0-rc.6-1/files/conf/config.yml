@@ -1,0 +1,146 @@
+# 职责：提供 AxonHub 服务监听、认证、数据库、缓存与可观测性默认配置。
+# 环境变量优先级高于此文件，数据库凭据由部署环境提供，不在模板保存真实值。
+# 配置参考：https://github.com/looplj/axonhub/blob/unstable/config.example.yml
+
+server:
+  host: "0.0.0.0"
+  port: 8090
+  name: "AxonHub"
+  base_path: ""
+  request_timeout: "30s"
+  llm_request_timeout: "600s"
+  debug: false
+  # false 保留上游证书校验；true 绕过校验会允许不可信服务冒充上游。
+  # 调试开关也应保持关闭，避免公开运行时泄露请求与凭据细节。
+  disable_ssl_verify: false
+  max_multipart_memory: "32M"
+  trace:
+    thread_header: "AH-Thread-Id"
+    trace_header: "AH-Trace-Id"
+    extra_trace_headers: []
+    response_trace_headers: []
+    extra_trace_body_fields: []
+    claude_code_trace_enabled: false
+    codex_trace_enabled: false
+  # 跨域仅允许列出的浏览器来源，凭据模式启用时不可随意放宽来源。
+  # 跨域限制只约束浏览器，不替代下方接口鉴权或网络访问控制。
+  cors:
+    enabled: true
+    debug: false
+    allowed_origins:
+      - "http://localhost:3000"
+      - "http://localhost:5173"
+    allowed_methods:
+      - "GET"
+      - "POST"
+      - "DELETE"
+      - "PATCH"
+      - "PUT"
+      - "OPTIONS"
+      - "HEAD"
+    allowed_headers:
+      - "Content-Type"
+      - "Authorization"
+      - "X-API-Key"
+      - "X-Goog-Api-Key"
+      - "X-Project-ID"
+      - "AH-Thread-Id"
+      - "AH-Trace-Id"
+    exposed_headers: []
+    allow_credentials: true
+    max_age: 1m
+  api:
+    auth:
+      # false 要求鉴权，key_prefix 为签发密钥前缀，不是共享密码。
+      allow_no_auth: false
+      key_prefix: "ah"
+  # 当前关闭地址准入检查；启用后须配置允许地址，拒绝访问时使用重定向地址。
+  ip_access_control:
+    enabled: false
+    allowed_ips: []
+    redirect_url: "https://example.com/unauthorized"
+
+# postgres 选择 PostgreSQL 驱动，连接串由环境覆盖；不关闭自动迁移即允许程序准备表结构。
+# 只读副本连接串留空时不提供独立副本连接，连接数与生命周期用于限制数据库资源。
+db:
+  dialect: "postgres"
+  dsn: ""
+  disable_auto_migration: false
+  disable_sqlite_auto_wal: false
+  debug: false
+  max_open_conns: 20
+  max_idle_conns: 10
+  conn_max_lifetime: "30m"
+  conn_max_idle_time: "10m"
+  read_replica:
+    read_dsn: ""
+    read_max_open_conns: 0
+    read_max_idle_conns: 0
+
+# memory 使用进程内存缓存；切换到 redis 时须提供可达地址、凭据和匹配的拓扑配置。
+cache:
+  mode: "memory"
+  memory:
+    expiration: "5s"
+    cleanup_interval: "10m"
+  redis:
+    addr: ""
+    url: ""
+    addrs: []
+    username: ""
+    password: ""
+    db: 0
+    master_name: ""
+    sentinel_username: ""
+    sentinel_password: ""
+    route_by_latency: false
+    route_randomly: false
+    is_cluster_mode: false
+    # tls 控制传输加密，跳过验证开关控制证书校验，两者职责不同。
+    # 当前不启用加密；若连接跨不可信网络，应启用加密且保持证书验证。
+    tls: false
+    tls_insecure_skip_verify: false
+    expiration: "30m"
+
+# info 为信息级日志，json 为结构化编码，stdio 输出到标准流；file 段为文件输出参数。
+# 文件大小单位为兆字节，保留时间单位为天，备份数控制滚动文件数量。
+log:
+  name: "axonhub"
+  debug: false
+  level: "info"
+  level_key: "level"
+  time_key: "time"
+  caller_key: "label"
+  function_key: ""
+  name_key: "logger"
+  encoding: "json"
+  includes: []
+  excludes: []
+  output: "stdio"
+  file:
+    path: "logs/axonhub.log"
+    max_size: 100
+    max_age: 30
+    max_backups: 10
+    local_time: true
+
+# 当前关闭指标导出；otlphttp 为基于 HTTP 的遥测导出协议，insecure 允许不加密连接。
+# 启用前应核对收集端可信性与传输保护，不能把默认本地端点直接换为不可信公网。
+metrics:
+  enabled: false
+  exporter:
+    type: "otlphttp"
+    endpoint: "localhost:8080"
+    insecure: true
+
+# 五段定时表达式指定每天两点运行；普通回收与完整回收开关当前均关闭。
+# 完整回收可能涉及更强锁定，启用前须评估数据库维护窗口。
+gc:
+  cron: "0 2 * * *"
+  vacuum_enabled: false
+  vacuum_full: false
+
+# 默认每五分钟检查配额，警告状态的检查间隔按倍率 4 调整。
+provider_quota:
+  check_interval: "5m"
+  warning_check_interval_ratio: 4

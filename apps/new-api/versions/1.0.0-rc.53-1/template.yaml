@@ -1,0 +1,69 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: new-api
+    container: 3000
+    default: 3000
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - postgres
+    defaults:
+      database: new_api
+      tls_mode: disable
+      username: new_api
+    env:
+      SQL_DSN: '{{ postgres_url }}'
+    bundled_env:
+      NEW_API_DB_NAME: '{{ database }}'
+      NEW_API_DB_PASSWORD: '{{ password }}'
+      NEW_API_DB_USER: '{{ username }}'
+  - id: cache
+    kinds:
+      - redis
+    required: true
+    bundled_services:
+      - redis
+    defaults: {}
+    env:
+      REDIS_CONN_STRING: '{{ redis_url }}'
+    bundled_env:
+      REDIS_PASSWORD: '{{ password }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

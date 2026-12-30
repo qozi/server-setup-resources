@@ -1,0 +1,8 @@
+name: TencentDB Agent Memory
+description: AI Agent 记忆核心、管理面板与模型代理三件套
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

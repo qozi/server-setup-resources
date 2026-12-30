@@ -1,0 +1,60 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: AGENT2API_CAPTCHA_ENABLED
+    label: AGENT2API_CAPTCHA_ENABLED
+    group: basic
+    type: string
+    description: 首次访问面板时注册管理员；登录验证码默认启用。
+    default: "1"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: AGENT2API_SELF_UPDATE
+    label: AGENT2API_SELF_UPDATE
+    group: basic
+    type: string
+    description: 禁止容器内替换程序文件，升级由镜像更新流程统一管理。
+    default: "0"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: agent2api
+    container: 3065
+    default: 33065
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

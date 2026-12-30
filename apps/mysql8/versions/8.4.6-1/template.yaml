@@ -1,0 +1,44 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: MYSQL_ROOT_PASSWORD
+    label: Root 初始密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: mysql
+    service: mysql8-server
+    container: 3306
+    default: 23368
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

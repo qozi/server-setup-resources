@@ -1,0 +1,12 @@
+services:
+  mysql57-server:
+    image: mysql:5.7.44
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    volumes:
+      - ./storage/conf/conf.d:/etc/mysql/conf.d
+      - ./storage/data:/var/lib/mysql
+      - ./storage/logs:/logs
+      - ./storage/databak:/databak
+    restart: always

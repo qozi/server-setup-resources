@@ -1,0 +1,58 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: gateway
+    container: 8080
+    default: 28080
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - postgres
+    defaults:
+      database: ollm_gateway
+      tls_mode: disable
+      username: ollm_gateway
+    env:
+      OLLM_GATEWAY_POSTGRES_DSN: '{{ postgres_url }}'
+    bundled_env:
+      POSTGRES_DB: '{{ database }}'
+      POSTGRES_PASSWORD: '{{ password }}'
+      POSTGRES_USER: '{{ username }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

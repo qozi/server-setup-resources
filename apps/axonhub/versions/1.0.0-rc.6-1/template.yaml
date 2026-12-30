@@ -1,0 +1,37 @@
+schema_version: 1
+groups: []
+params: []
+ports:
+  - id: web
+    service: axonhub
+    container: 8090
+    default: 28090
+    protocol: tcp
+    web: true
+dependencies:
+  - id: database
+    kinds:
+      - postgres
+    required: true
+    bundled_services:
+      - postgres
+    defaults:
+      database: axonhub
+      tls_mode: disable
+      username: axonhub
+    env:
+      AXONHUB_DB_DSN: '{{ postgres_url }}'
+    bundled_env:
+      AXONHUB_DB_NAME: '{{ database }}'
+      AXONHUB_DB_PASSWORD: '{{ password }}'
+      AXONHUB_DB_USER: '{{ username }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

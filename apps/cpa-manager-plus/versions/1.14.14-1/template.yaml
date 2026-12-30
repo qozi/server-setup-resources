@@ -1,0 +1,44 @@
+schema_version: 1
+groups:
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: CPAMP_ADMIN_KEY
+    label: 管理员密钥
+    group: security
+    type: password
+    description: CPAMP 管理员密钥。请在安装器中设置高强度随机值。 此密钥保护管理能力，不得提交真实值，也不能用空值绕过 Compose 必填校验。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+ports:
+  - id: web
+    service: cpa-manager-plus
+    container: 18317
+    default: 28317
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

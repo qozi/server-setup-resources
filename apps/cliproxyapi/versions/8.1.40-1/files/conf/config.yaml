@@ -1,0 +1,16 @@
+host: ""
+port: 8317
+auth-dir: "~/.cli-proxy-api"
+api-keys:
+  - "__CLIPROXYAPI_API_KEY__"
+debug: false
+logging-to-file: true
+plugins:
+  enabled: true
+  dir: "plugins"
+usage-statistics-enabled: true
+redis-usage-queue-retention-seconds: 60
+remote-management:
+  allow-remote: __CLIPROXYAPI_ALLOW_REMOTE__
+  secret-key: "__CLIPROXYAPI_MANAGEMENT_KEY__"
+  disable-control-panel: false

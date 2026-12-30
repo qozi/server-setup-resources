@@ -1,0 +1,8 @@
+name: OmniRoute
+description: 支持内置或已有 Redis 的多模型路由平台
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

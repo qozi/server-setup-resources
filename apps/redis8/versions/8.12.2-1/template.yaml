@@ -1,0 +1,119 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: REDIS_PASSWORD
+    label: Redis 访问密码
+    group: security
+    type: password
+    description: Redis 密码由安装器填写，不要在模板中预置真实密码。；长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: REDIS_MAXCLIENTS
+    label: REDIS_MAXCLIENTS
+    group: basic
+    type: string
+    description: ""
+    default: "1024"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: REDIS_MAXMEMORY
+    label: REDIS_MAXMEMORY
+    group: basic
+    type: string
+    description: 2C4G VPS 的保守资源上限，可按目标服务器规格调整。
+    default: 512mb
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: REDIS_MAXMEMORY_POLICY
+    label: REDIS_MAXMEMORY_POLICY
+    group: basic
+    type: string
+    description: ""
+    default: noeviction
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: 容器时区。
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: redis
+    service: redis8-server
+    container: 6379
+    default: 36379
+    protocol: tcp
+    web: false
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

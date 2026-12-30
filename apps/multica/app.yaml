@@ -1,0 +1,8 @@
+name: Multica
+description: 支持内置或已有 PostgreSQL（pgvector）的 AI 协作平台
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

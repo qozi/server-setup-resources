@@ -1,0 +1,12 @@
+services:
+  mysql8-server:
+    image: mysql:8.4.6
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    volumes:
+      - ./storage/conf/conf.d:/etc/mysql/conf.d
+      - ./storage/data:/var/lib/mysql
+      - ./storage/logs:/var/log/mysql
+      - ./storage/databak:/databak
+    restart: always

@@ -1,0 +1,8 @@
+name: VaultFleet
+description: 密钥与配置集中管理服务
+category: tools
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

@@ -1,0 +1,272 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: INITIAL_PASSWORD
+    label: 初始管理员密码
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: API_KEY_SECRET
+    label: API Key 加密密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: true
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: OMNIROUTE_REQUIRE_AUTH
+    label: 强制 API 密钥鉴权
+    group: basic
+    type: boolean
+    description: 映射到容器环境变量 REQUIRE_API_KEY；为 true 时强制 Dashboard 与 /v1 接口鉴权
+    default: "true"
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: API_PORT
+    label: API_PORT
+    group: basic
+    type: string
+    description: ""
+    default: "20129"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: AUTH_COOKIE_SECURE
+    label: AUTH_COOKIE_SECURE
+    group: basic
+    type: boolean
+    description: HTTPS 反向代理后应改为 true，使登录 Cookie 带 Secure 标记。
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: DASHBOARD_PORT
+    label: DASHBOARD_PORT
+    group: basic
+    type: string
+    description: ""
+    default: "20128"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: JWT_SECRET
+    label: JWT_SECRET
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 32
+      encoding: hex
+  - key: LIVE_WS_ALLOWED_ORIGINS
+    label: LIVE_WS_ALLOWED_ORIGINS
+    group: basic
+    type: string
+    description: Live WebSocket 允许的浏览器来源。通过域名访问时需追加实际 HTTPS 来源。
+    default: http://localhost:20128,http://127.0.0.1:20128
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: LIVE_WS_PORT
+    label: LIVE_WS_PORT
+    group: basic
+    type: string
+    description: ""
+    default: "20132"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: OMNIROUTE_MEMORY_MB
+    label: OMNIROUTE_MEMORY_MB
+    group: basic
+    type: string
+    description: 单用户与常规编码代理场景的建议 V8 堆上限，单位为 MB。
+    default: "2048"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: REDIS_KEY_PREFIX
+    label: REDIS_KEY_PREFIX
+    group: basic
+    type: string
+    description: ""
+    default: 'omniroute:'
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: TZ
+    label: TZ
+    group: basic
+    type: string
+    description: ""
+    default: Asia/Shanghai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: omniroute
+    container: 20128
+    default: 20128
+    protocol: tcp
+    web: true
+  - id: api
+    service: omniroute
+    container: 20129
+    default: 20129
+    protocol: tcp
+    web: true
+  - id: ws
+    service: omniroute
+    container: 20132
+    default: 20132
+    protocol: tcp
+    web: true
+dependencies:
+  - id: cache
+    kinds:
+      - redis
+    required: true
+    bundled_services:
+      - redis
+    defaults: {}
+    env:
+      REDIS_URL: '{{ redis_url }}'
+    bundled_env:
+      REDIS_PASSWORD: '{{ password }}'
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

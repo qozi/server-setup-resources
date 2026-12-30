@@ -1,0 +1,9 @@
+services:
+  certimate:
+    image: certimate/certimate:v0.4.43
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./storage/data:/app/pb_data
+    restart: unless-stopped
+    expose: ["8090"]

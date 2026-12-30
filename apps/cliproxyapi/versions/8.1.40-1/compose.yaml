@@ -1,0 +1,25 @@
+services:
+  cliproxyapi:
+    image: eceasy/cli-proxy-api:v8.1.40
+    environment:
+      TZ: Asia/Shanghai
+      CLIPROXYAPI_ALLOW_REMOTE: ${CLIPROXYAPI_ALLOW_REMOTE:-false}
+      CLIPROXYAPI_API_KEY: ${CLIPROXYAPI_API_KEY:?}
+      CLIPROXYAPI_MANAGEMENT_KEY: ${CLIPROXYAPI_MANAGEMENT_KEY:?}
+    volumes:
+      - ./storage/conf/config.yaml:/CLIProxyAPI/config.yaml
+      - ./storage/data:/root/.cli-proxy-api
+      - ./storage/logs:/CLIProxyAPI/logs
+      - ./storage/plugins:/CLIProxyAPI/plugins
+      - ./storage/cliproxyapi-entrypoint.sh:/usr/local/share/steward/cliproxyapi-entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8317'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    command:
+      - /bin/sh
+      - /usr/local/share/steward/cliproxyapi-entrypoint.sh
+    expose: ["8317"]

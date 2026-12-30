@@ -1,0 +1,8 @@
+name: Agent2API
+description: Agent2API 接口代理服务
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

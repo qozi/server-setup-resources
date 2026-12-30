@@ -1,0 +1,8 @@
+name: VPS Steward
+description: VPS 服务器与应用管理面板（镜像为私有，安装前须在节点执行 docker login ghcr.io）
+category: infrastructure
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

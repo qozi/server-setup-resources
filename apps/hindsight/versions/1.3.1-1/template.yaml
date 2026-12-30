@@ -1,0 +1,235 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+  - id: security
+    label: 安全设置
+    advanced: true
+params:
+  - key: HINDSIGHT_CP_ACCESS_KEY
+    label: Web UI 登录密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: HINDSIGHT_API_TENANT_API_KEY
+    label: API 与 MCP 访问密钥
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate:
+      bytes: 24
+      encoding: hex
+  - key: HINDSIGHT_API_LLM_API_KEY
+    label: LLM API Key
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: true
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY
+    label: Embedding API Key（可选）
+    group: security
+    type: password
+    description: 长度 8–128 位 ASCII 可打印字符
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL
+    label: HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL
+    group: basic
+    type: string
+    description: ""
+    default: BAAI/bge-small-en-v1.5
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL
+    label: HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL
+    label: HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL
+    group: basic
+    type: string
+    description: ""
+    default: text-embedding-3-small
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_EMBEDDINGS_PROVIDER
+    label: HINDSIGHT_API_EMBEDDINGS_PROVIDER
+    group: basic
+    type: string
+    description: ""
+    default: local
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_LLM_BASE_URL
+    label: HINDSIGHT_API_LLM_BASE_URL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_LLM_MODEL
+    label: HINDSIGHT_API_LLM_MODEL
+    group: basic
+    type: string
+    description: ""
+    default: null
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+  - key: HINDSIGHT_API_LLM_PROVIDER
+    label: HINDSIGHT_API_LLM_PROVIDER
+    group: basic
+    type: string
+    description: ""
+    default: openai
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: api
+    service: hindsight
+    container: 8888
+    default: 18888
+    protocol: tcp
+    web: true
+  - id: ui
+    service: hindsight
+    container: 9999
+    default: 19999
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

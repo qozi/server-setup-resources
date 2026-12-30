@@ -1,0 +1,8 @@
+name: Hindsight
+description: AI 长期记忆引擎（内置 pg0 单容器推荐模式）
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

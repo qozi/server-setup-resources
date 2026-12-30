@@ -1,0 +1,21 @@
+schema_version: 1
+groups: []
+params: []
+ports:
+  - id: web
+    service: domain-admin
+    container: 8000
+    default: 28000
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

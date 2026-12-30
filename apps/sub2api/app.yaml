@@ -1,0 +1,8 @@
+name: Sub2API
+description: 支持内置或已有 PostgreSQL 与 Redis 的订阅转 API 网关
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

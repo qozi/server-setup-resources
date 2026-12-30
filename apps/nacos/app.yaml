@@ -1,0 +1,8 @@
+name: Nacos
+description: 服务发现与配置中心（单机内置 MySQL 自动初始化模式）
+category: infrastructure
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

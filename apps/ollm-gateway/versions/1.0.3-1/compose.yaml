@@ -1,0 +1,40 @@
+services:
+  gateway:
+    image: ghcr.io/qozi/ollm-gateway:1.0.3-alpine
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      OCTOPUS_SERVER_HOST: 0.0.0.0
+      OCTOPUS_SERVER_PORT: "8080"
+      OCTOPUS_DATABASE_TYPE: postgres
+      OCTOPUS_DATABASE_PATH: ${OLLM_GATEWAY_POSTGRES_DSN:?}
+    volumes:
+      - ./storage/data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "5", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 60s
+    restart: unless-stopped
+    expose: ["8080"]
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - ./storage/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 60s
+    restart: unless-stopped

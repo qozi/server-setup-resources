@@ -1,0 +1,8 @@
+name: Nginx
+description: 反向代理与静态文件 Web 服务器
+category: proxy
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

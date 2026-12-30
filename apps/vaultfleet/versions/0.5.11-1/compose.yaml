@@ -1,0 +1,16 @@
+services:
+  vaultfleet:
+    image: ghcr.io/momo-z/vaultfleet:v0.5.11
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./storage/data:/data
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+    restart: unless-stopped
+    expose: ["8080"]

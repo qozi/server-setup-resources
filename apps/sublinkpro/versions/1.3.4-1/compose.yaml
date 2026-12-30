@@ -1,0 +1,31 @@
+services:
+  sublinkpro:
+    image: zerodeng/sublink-pro:v1.3.4
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      SUBLINK_PORT: "8000"
+      SUBLINK_LOG_LEVEL: ${SUBLINK_LOG_LEVEL:-info}
+      SUBLINK_EXPIRE_DAYS: ${SUBLINK_EXPIRE_DAYS:-14}
+      SUBLINK_LOGIN_FAIL_COUNT: ${SUBLINK_LOGIN_FAIL_COUNT:-5}
+      SUBLINK_LOGIN_FAIL_WINDOW: ${SUBLINK_LOGIN_FAIL_WINDOW:-1}
+      SUBLINK_LOGIN_BAN_DURATION: ${SUBLINK_LOGIN_BAN_DURATION:-10}
+      SUBLINK_CAPTCHA_MODE: ${SUBLINK_CAPTCHA_MODE:-2}
+      SUBLINK_TRUSTED_PROXIES: ${SUBLINK_TRUSTED_PROXIES:-127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10}
+      SUBLINK_WEB_BASE_PATH: ${SUBLINK_WEB_BASE_PATH:-}
+      SUBLINK_DSN: ${SUBLINK_DSN:-}
+      SUBLINK_JWT_SECRET: ${SUBLINK_JWT_SECRET}
+      SUBLINK_API_ENCRYPTION_KEY: ${SUBLINK_API_ENCRYPTION_KEY}
+      SUBLINK_ADMIN_PASSWORD: ${SUBLINK_ADMIN_PASSWORD:?}
+      SUBLINK_ADMIN_PASSWORD_REST: ${SUBLINK_ADMIN_PASSWORD_REST}
+    volumes:
+      - ./storage/db:/app/db
+      - ./storage/template:/app/template
+      - ./storage/logs:/app/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/version > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    expose: ["8000"]

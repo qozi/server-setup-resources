@@ -1,0 +1,21 @@
+schema_version: 1
+groups: []
+params: []
+ports:
+  - id: web
+    service: certimate
+    container: 8090
+    default: 8090
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

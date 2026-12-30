@@ -1,0 +1,241 @@
+{
+  "apps": {
+    "aether": [
+      "0.7.20-1"
+    ],
+    "agent2api": [
+      "3.7.8-1"
+    ],
+    "alist": [
+      "3.70.0-1"
+    ],
+    "any-auto-register": [
+      "1.0.23-1"
+    ],
+    "axonhub": [
+      "1.0.0-rc.6-1"
+    ],
+    "certimate": [
+      "0.4.43-1"
+    ],
+    "clearcote-browser": [
+      "0.83.0-1"
+    ],
+    "cliproxyapi": [
+      "8.1.40-1"
+    ],
+    "cpa-manager-plus": [
+      "1.14.14-1"
+    ],
+    "dbx": [
+      "0.6.86-1"
+    ],
+    "domain-admin": [
+      "1.6.80-1"
+    ],
+    "firecrawl": [
+      "2.11.162-1"
+    ],
+    "hindsight": [
+      "1.3.1-1"
+    ],
+    "metapi": [
+      "1.4.2-1"
+    ],
+    "multica": [
+      "0.18.0-1"
+    ],
+    "mysql57": [
+      "5.7.44-1"
+    ],
+    "mysql8": [
+      "8.4.6-1"
+    ],
+    "nacos": [
+      "3.2.4-1"
+    ],
+    "new-api": [
+      "1.0.0-rc.53-1"
+    ],
+    "nginx": [
+      "1.30.9-1"
+    ],
+    "octopus": [
+      "0.13.13-1"
+    ],
+    "octopus-plus": [
+      "0.8.48-1"
+    ],
+    "ollm-gateway": [
+      "1.0.3-1"
+    ],
+    "omniroute": [
+      "3.8.50-1"
+    ],
+    "openlist": [
+      "4.2.10-1"
+    ],
+    "penpot": [
+      "2.20.1-1"
+    ],
+    "postgres": [
+      "18.7-1"
+    ],
+    "rayobrowse": [
+      "0.2.1-1"
+    ],
+    "redis8": [
+      "8.12.2-1"
+    ],
+    "resin": [
+      "1.4.1-1"
+    ],
+    "skillshare": [
+      "0.29.1-1"
+    ],
+    "sub2api": [
+      "0.2.33-1"
+    ],
+    "sublinkpro": [
+      "1.3.4-1"
+    ],
+    "tencentdb-agent-memory": [
+      "1.0.4-1"
+    ],
+    "vaultfleet": [
+      "0.5.11-1"
+    ],
+    "vps-steward": [
+      "0.1.1-1"
+    ]
+  },
+  "files": {
+    "apps/aether/app.yaml": "504a56521f895b85cd363fe27f210d8b8cc665404a44124fbf4b23ad730b5778",
+    "apps/aether/versions/0.7.20-1/compose.yaml": "5933fc88d4dd236fb1d83b8c9284c568b46f190a0a5ebf10c932bc8f4c3b8a1a",
+    "apps/aether/versions/0.7.20-1/files/redis-entrypoint.sh": "e80d41dca2c58f849deae3949f8f57be590ee2bb334839d5fb2d86db71465378",
+    "apps/aether/versions/0.7.20-1/template.yaml": "d29957635d6cca2c36fb72af0f1058c2ab0a6ef78f187c19f7bd7d8bf410a625",
+    "apps/agent2api/app.yaml": "007472f0885af753add95f0ec1af296d41e8eb2f31b789106f75196cb2c2f0e8",
+    "apps/agent2api/versions/3.7.8-1/compose.yaml": "c8b0164e72280865d40238c50d2532f88c30b85ee98cb9ef4bbfa1780f5f77ea",
+    "apps/agent2api/versions/3.7.8-1/template.yaml": "a87e75b9135fe0b4ab70ca6b3ed4e500468e3e0d7349d6f41a686ce047ed5e47",
+    "apps/alist/app.yaml": "ac1841b5fbc423db5546e2db7e033a1721074856a4aef6d6b87f4cba5c09a378",
+    "apps/alist/versions/3.70.0-1/compose.yaml": "da162d189750fb8ddcd3218b51be65c25d110926788468775bf241b6ecfe38fa",
+    "apps/alist/versions/3.70.0-1/template.yaml": "184e547c0fcc075badff440c0882ce578ebcf7556cf8e7ea5faa8bb2399bf7ea",
+    "apps/any-auto-register/app.yaml": "b07a94c905c13412c64c2f4658b623895b31aaffc4f07c1d704ada31dd5b64b2",
+    "apps/any-auto-register/versions/1.0.23-1/compose.yaml": "d76a74fb90c84bf38ac63ee2a5aa7e0a347a4c0a8bcfdc19c1ecd1943485883e",
+    "apps/any-auto-register/versions/1.0.23-1/template.yaml": "9261c28f07bf3169e366478b12364522fed41dced2b54812985bb63df3266893",
+    "apps/axonhub/app.yaml": "60ef142aac6963a5eb6d86b619245a2d4cd5e1330340acabf3c6013c8de2ef1d",
+    "apps/axonhub/versions/1.0.0-rc.6-1/compose.yaml": "55f87d4a681e2c32cd56262e5d40a4a02316415acbd1f05e96ed1ce633a3e77e",
+    "apps/axonhub/versions/1.0.0-rc.6-1/files/conf/config.yml": "d6bebc1768103349b7b915496189fa7cf74aab4708a0b197f0cb5292a0e847d4",
+    "apps/axonhub/versions/1.0.0-rc.6-1/template.yaml": "b298d0d2b3c81a9c05262f7bd09b40463caf5489109bb31b821e26916fdeb0d2",
+    "apps/certimate/app.yaml": "505948985fee2456e465d7adae6e8f68793ecb8b34af2f9cc2555cd9374f4cb5",
+    "apps/certimate/versions/0.4.43-1/compose.yaml": "305ed7cf79ab75a17ca91be993fa639b70c86ac2e411efa3bef9b80081c457af",
+    "apps/certimate/versions/0.4.43-1/template.yaml": "46acc50a369b42c7943c2a073846d04f0dae74a88c145d32dc42ad94227abb75",
+    "apps/clearcote-browser/app.yaml": "2899ecb54a2cfe2ca6dce4a5a86f595f30422417750a6ab04f9886d64474c87a",
+    "apps/clearcote-browser/versions/0.83.0-1/compose.yaml": "3b2f305b58dc3dab715dff345d51989cb02268b73870f46c5f8d5523daec2450",
+    "apps/clearcote-browser/versions/0.83.0-1/template.yaml": "90acc724d5de32ff343bc6dbeb31ccd8d6a29f9680adf6b7bc296cc08274f909",
+    "apps/cliproxyapi/app.yaml": "c0cfb2ab05ed0c6553778a4cef992d99433101c0cb10c35ce96c202baa2586d3",
+    "apps/cliproxyapi/versions/8.1.40-1/compose.yaml": "47440860431f30f68af2d141a0f90a3fb1085a4ef8784c327b7f046477fca670",
+    "apps/cliproxyapi/versions/8.1.40-1/files/cliproxyapi-entrypoint.sh": "601df7f3c150192bc62980935f4f2caf95d2d299d87910119c00662734c8481e",
+    "apps/cliproxyapi/versions/8.1.40-1/files/conf/config.yaml": "88a0365e409e33e315aea43685464f2073d91563f261431f8046240972543c82",
+    "apps/cliproxyapi/versions/8.1.40-1/template.yaml": "5aa4fb51d089baec3a785dca8326510bbf9efea0ccba884f4bd5f80cba9cf0ec",
+    "apps/cpa-manager-plus/app.yaml": "61ddb55165d45aa0d4ca1d8ec3bc496e7d31e280f26cecd4ba7fb6b7e4c40061",
+    "apps/cpa-manager-plus/versions/1.14.14-1/compose.yaml": "4ea915dc89e115c1c0d9d5cbf2b0d3c05fcb1ab8558cee13581dbc6959c79614",
+    "apps/cpa-manager-plus/versions/1.14.14-1/template.yaml": "22882defba0ea7797b6d7f7a198f5c04ffd4a7fffd966d21731f880b273b83f9",
+    "apps/dbx/app.yaml": "9136e56727edc06782a721549af524f0feac9559c0e71cad6db47ed7216608f2",
+    "apps/dbx/versions/0.6.86-1/compose.yaml": "41542cce268ef658c2c6026992fa18750207f06227e19875fad1c3f7bdfd457f",
+    "apps/dbx/versions/0.6.86-1/template.yaml": "35c75a59b42b51484f7b734efcfb9d7d817b965012b526b745af3085f81cf65c",
+    "apps/domain-admin/app.yaml": "b2ccf63423b67b55185076c3fe3e38921b41901706f54882403ed966b7d4b7e3",
+    "apps/domain-admin/versions/1.6.80-1/compose.yaml": "433936d535d534f0aba403ded7378bd1c571d309f51d0d86e882b991d55497bf",
+    "apps/domain-admin/versions/1.6.80-1/template.yaml": "ea3ff230ea1e5ccbbf360791dae05ad31d9c8b04f2a6c185af3528f7b9e1820d",
+    "apps/firecrawl/app.yaml": "79b0d34fe398db5545eebbb39322d65a1097642b4bca1cd7585e5c19fe599c80",
+    "apps/firecrawl/versions/2.11.162-1/compose.yaml": "6032dacb2974e6aa08446693107165a57425783ded9aa5c814a682ecf11026f4",
+    "apps/firecrawl/versions/2.11.162-1/files/firecrawl-entrypoint.sh": "13a85a17dc44128d58fccd0f20d56cba4b27890c0e1103cb67feb9996f6be5de",
+    "apps/firecrawl/versions/2.11.162-1/template.yaml": "2d3011509b4872f71f2715bfafe728d33b3cd0d92c4b129199ee42be7919a71f",
+    "apps/hindsight/app.yaml": "2ee3daf807c052f432d012c654626da8535b38c90de5ce06c48a6d6b6c18ce62",
+    "apps/hindsight/versions/1.3.1-1/compose.yaml": "93d537a2ef0a21dca764d827f6c5f385cc4a03b36dc94ca54648711fe590ce04",
+    "apps/hindsight/versions/1.3.1-1/template.yaml": "15794c8fe98ee077f592b83bef62901a00e28b9d37a3fba515b5ac7497b49e49",
+    "apps/metapi/app.yaml": "f91a75996c51a703e4d5535152c3bce68c6b982d1c15f2060e447f8c2c0a1630",
+    "apps/metapi/versions/1.4.2-1/compose.yaml": "1a6809fee2bb9c6dd8207421c0ece33f8ab046674b581180dfc5d618e2eb115f",
+    "apps/metapi/versions/1.4.2-1/template.yaml": "a1a24cbe3db8bc102c94b10433b126d41e3eeb6b2c1f014bd0b4ccd0dad261d4",
+    "apps/multica/app.yaml": "6ed8c44e8880d40a96882a633b0e238f238133476b1e7198c10c7fd25ba7bee5",
+    "apps/multica/versions/0.18.0-1/compose.yaml": "d79c7e5db7dc36ef703c812b1866b0e5f45a32efe1c42af2499483f62da277d5",
+    "apps/multica/versions/0.18.0-1/template.yaml": "d01aedfcb6fac749833e5de4e3b3befae246960efc9d9dd3e9a65f570a83235f",
+    "apps/mysql57/app.yaml": "c28e8669e050c9896bda50ec9fb089c2a8c3991b8846ce1fc12fe82e5ffd59c8",
+    "apps/mysql57/versions/5.7.44-1/compose.yaml": "9ff957eaca5c87c3a8f43c4af3f8d205a5b2fc316daa1173eebd34b60814320b",
+    "apps/mysql57/versions/5.7.44-1/files/conf/conf.d/my.cnf": "3353ecfec8b0eb3210773432cfa6cbb57b8d5a488ea17615e8158d1e6bf28417",
+    "apps/mysql57/versions/5.7.44-1/template.yaml": "5033214a4fec69b1662765a2f939bd7804ae93a0d0fce325af6efc98cd58a1eb",
+    "apps/mysql8/app.yaml": "e6b622d7cc9da131dc42db8953298d59e17c4a6e386f9cbd3f44161ac62aac97",
+    "apps/mysql8/versions/8.4.6-1/compose.yaml": "255ee3b01f0ab1d6b0e98d6e24170e05209ad0c23c7f2bcf4ca6635c722df8d5",
+    "apps/mysql8/versions/8.4.6-1/files/conf/conf.d/my.cnf": "4754e59c298ba0f203964664688c5e7004d1c3b889a7b49d3f1264c3f3d15d94",
+    "apps/mysql8/versions/8.4.6-1/template.yaml": "73112e8adcb6795b25047c7e784f42f511d66a3ae39004f1b808991dcef86857",
+    "apps/nacos/app.yaml": "7580e608514374ff5008f74c92658265caef145987817d8e063a71cb8c2bac1a",
+    "apps/nacos/versions/3.2.4-1/compose.yaml": "710a4554c54b8f40b8145a582fce7611972af660a9ae477887b12213877790a2",
+    "apps/nacos/versions/3.2.4-1/files/mysql/init/01-schema.sql": "00f3148b049cc6c5cbfbbb8c92ffa608076d3ba1b0bc3ef78d4660d3caf0de5b",
+    "apps/nacos/versions/3.2.4-1/template.yaml": "b35e33200613e72fbed9ab40423042e1c859b23546b5d77f0151b339b51c3c14",
+    "apps/new-api/app.yaml": "976dba4efb0e4d0dd7fcd6140efc465cb7df495662e5d8ad2f58e5d18fa5a143",
+    "apps/new-api/versions/1.0.0-rc.53-1/compose.yaml": "23c6324dea43dbeb6e6bb5eaadf4c8fe4a486b0ecfd3073c24cc289801f40613",
+    "apps/new-api/versions/1.0.0-rc.53-1/files/redis-entrypoint.sh": "7778d3a03c5278504b65b886319d7cf40cfe7bcebc243efb4aa6fb239a7efab1",
+    "apps/new-api/versions/1.0.0-rc.53-1/template.yaml": "dd9a403bd97ec795d2948753eb8d129f711ee28ae0f119f256675670ab85a2b8",
+    "apps/nginx/app.yaml": "32dc12b371b250273f1a54cc4d39b3b07728d125eda7d2ff0115c8f07d1a4f4c",
+    "apps/nginx/versions/1.30.9-1/compose.yaml": "66288a10dac6fc515fd7fd56d78850bee2f8adb1c397e7a8c430dbdb450723e7",
+    "apps/nginx/versions/1.30.9-1/files/conf/conf.d/default.conf": "6c6732ed6d280968223fea32ce7787ebb9cb41b4fca2dc20002a78cc25e4f448",
+    "apps/nginx/versions/1.30.9-1/files/conf/conf.d/service.conf.sample": "326d7340b44d7f15f6025d4a9c029e2818fb9ea111e0eea7cffef14a8e6991d4",
+    "apps/nginx/versions/1.30.9-1/files/conf/nginx.conf": "7ced4f3cce057ab12f195f2b16f5bf7faa7691493cc6f3483a3bfe855715706f",
+    "apps/nginx/versions/1.30.9-1/template.yaml": "ff87c2ebba2127d178ca097b6aae05fceeed3652ce9d012f38fcf63c5bdd0d9e",
+    "apps/octopus-plus/app.yaml": "969e2461edd568946f7d1a321632aa396eb7738e8e1bfc16818cf44867884ef5",
+    "apps/octopus-plus/versions/0.8.48-1/compose.yaml": "208ebc847ffb1f79166b2fd8a0a93eb5873d899748a7c0597285d9e7ceed78bb",
+    "apps/octopus-plus/versions/0.8.48-1/template.yaml": "da677ca6a8e01732cc40b79e4de5b26daf2f6da6e3f381c7139a357f4f5acad8",
+    "apps/octopus/app.yaml": "74ea9f1512d8d7aacb4275134ea67f2aaab35e21b369f6b69ff2972cb8d5d146",
+    "apps/octopus/versions/0.13.13-1/compose.yaml": "d161322aff274fa6849a783eec7e6afa99819ac956ec1d00266344c87e84ca2a",
+    "apps/octopus/versions/0.13.13-1/template.yaml": "b4aed585205722cffcbbe9e2a9a6c58c642dfb7c86d72e4e5ccf1a1eee46058a",
+    "apps/ollm-gateway/app.yaml": "ce9df9ea771af0d7b26efb6f0071edace42a55577d8b70e58ed5ffd9a9abb142",
+    "apps/ollm-gateway/versions/1.0.3-1/compose.yaml": "e0ec3f7c3c2697bfbae6ba411465003bde14f01341d4d48f3bc219271cbbb726",
+    "apps/ollm-gateway/versions/1.0.3-1/template.yaml": "d68ee80ff34e0a6bb4bb71c673f151d614876f2a759161ad5cd291747545eb9c",
+    "apps/omniroute/app.yaml": "1771443e8948bca8b82261723fc402332831f88647a160407ecfd803c35d0cba",
+    "apps/omniroute/versions/3.8.50-1/compose.yaml": "eea4429bf85d5b52d5e7533593f18770d8c71541ee5cf17bc6beaf6542f326e8",
+    "apps/omniroute/versions/3.8.50-1/files/redis-entrypoint.sh": "a8d2d66525dc7c0af7a967c6e24bb003403b9999b162b9187678cb3fd955863c",
+    "apps/omniroute/versions/3.8.50-1/template.yaml": "9c74282fdb30113275b55e6108af588c5913d49f27e524e7d73ce1e388dc6343",
+    "apps/openlist/app.yaml": "86f918bf636b4360e9888b64bc47239c7a92770282dd0080e832beb450b6e104",
+    "apps/openlist/versions/4.2.10-1/compose.yaml": "32caf5131693754eded0ec84de5542117a1e033f624aed949132aa122405f9e6",
+    "apps/openlist/versions/4.2.10-1/template.yaml": "02031b533374daf07c3c1c8e348d55be3d401f537be1c322ae489b3030e44120",
+    "apps/penpot/app.yaml": "b5d2724c0d4fd5ed4f68f621bb72c94f870272ebbca0347641a8812f9ec8933e",
+    "apps/penpot/versions/2.20.1-1/compose.yaml": "8f046ee44e26966062b142498c6ee642872f995053acca9168f92d5a3124da45",
+    "apps/penpot/versions/2.20.1-1/template.yaml": "32427d850386d1ade5212135b8b18ef88a5b900a100d1c400476072a307a1520",
+    "apps/postgres/app.yaml": "cec317a6895dfb1b9bae55a0a534945ded1923f64235f4087dd6dd0fd5d80cc8",
+    "apps/postgres/versions/18.7-1/compose.yaml": "866d33a37f94780f2b829ec3a54a9b1aefa508c2a3d5c1407dd37291c6298cd8",
+    "apps/postgres/versions/18.7-1/files/conf/postgresql.conf": "06dbfa05cb100c4e3ebf154e3c70b455a9813149635e837f452cba9e1a006adf",
+    "apps/postgres/versions/18.7-1/template.yaml": "51b8456d93fbc6691e88d4ea7d61c6ead866c2115e52216c39965504e37294a2",
+    "apps/rayobrowse/app.yaml": "601ac9a97006f4af469070f540e326c016d26438ddefcdfad17a06eed95da452",
+    "apps/rayobrowse/versions/0.2.1-1/compose.yaml": "931e5227f36a86aeddb81873ab6b4261bc3f4cf0b4d9702bace84b6f9a45a5fc",
+    "apps/rayobrowse/versions/0.2.1-1/template.yaml": "c586294ec1b4a0a6688b7cf3a7197f315e6bbf1d8beeb2ba9d399e30b48773d7",
+    "apps/redis8/app.yaml": "1ef959f22bc73e84599cf3b4e48fa57e6c58305f1d7c280ecda6caaa9e8d1bc5",
+    "apps/redis8/versions/8.12.2-1/compose.yaml": "f514f96a8bad15154a0b2580526f5a1f6884e0c60dfa3139db31b57c421a16a5",
+    "apps/redis8/versions/8.12.2-1/files/conf/redis.conf": "b72789d0f9302259badfea13decb9af0beeb956a1c6b5a88372e7da27c0028ed",
+    "apps/redis8/versions/8.12.2-1/template.yaml": "93b47a325c69921ad3ca3c5eca32c5b0863ffc7929eb2927a0641bd1fc39ba80",
+    "apps/resin/app.yaml": "d60a305daf721cdb162b82ceadf354e9bad4cc5232f9b9a1b7fc536ae1b029f5",
+    "apps/resin/versions/1.4.1-1/compose.yaml": "2a75b18b8f9e9d2e234622b28a053d7f553270d7916ea79ddd6ad2c27c201b05",
+    "apps/resin/versions/1.4.1-1/template.yaml": "1df66fa333e3aa9f77daa6303d01c65435639fe6b3091a39bfa20e29f0695c84",
+    "apps/skillshare/app.yaml": "594c108752e429d9493a1862d8e6fed5136033fe121c811020eb1a042622852e",
+    "apps/skillshare/versions/0.29.1-1/compose.yaml": "b3b137ade9e667c7b2cec95703c565cd148123a2b628ac414617e9e51c6e3587",
+    "apps/skillshare/versions/0.29.1-1/template.yaml": "2b530447b90997dc31899b1626a767d3c2c40476d8cf182ece3fd6f8b7f50b5b",
+    "apps/sub2api/app.yaml": "b15127775e414c04781ffc95a8e09edc3f0ae7d869a98de745ce37e3e95110a8",
+    "apps/sub2api/versions/0.2.33-1/compose.yaml": "35d2d468525330d480ab40946fb530ac63f288cac58b68ace2d318f61586e3b0",
+    "apps/sub2api/versions/0.2.33-1/template.yaml": "7d5f6c8a2f019c5a072d5a5e2a6ce9308561a9c4996d49fe239ae5a424b5ad9a",
+    "apps/sublinkpro/app.yaml": "43319416657badf7f5bf556d61854ffe4b0579eb08ed2070130f53c69f9d8703",
+    "apps/sublinkpro/versions/1.3.4-1/compose.yaml": "6793a09757c622d6c4df6f71bf9777436588c99e6a2ec34bb17fe041aa88a2c6",
+    "apps/sublinkpro/versions/1.3.4-1/template.yaml": "beee4d9de0b10f765e4e86bc77164f06390e170c6053a568ec1447cbf1c74924",
+    "apps/tencentdb-agent-memory/app.yaml": "23315b441ae5e8e5b5b163431d69564fb304a19363d7b18109eb0977887d0031",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/compose.yaml": "6753048e0ab86ea06dce1b1f93902461510c9cdd91381e62b6e034e80e3e3e6a",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/files/conf/proxy.json": "be4c8f021c3a810791dcb944d0e8b65db5560a43e6230f1b3495a871dd386cea",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/files/conf/tdai-gateway.yaml": "4ace6e57aa7fa2039c81946891b313718418de25cef5f4e6ba936713ee625ebf",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/files/scripts/init-admin.cjs": "267d68c55a562ece27408b4eda33da4fa86112a11dd0f0ae4cd81de831c6c561",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/files/scripts/render-proxy.cjs": "be176d90d09c30f19d3eaf097261e197fdf03df042ce4713a90680636d559361",
+    "apps/tencentdb-agent-memory/versions/1.0.4-1/template.yaml": "41e9d6dd3187d74fc204744b2f4dc98399b7d43f1f335854b287d0f4de3b86a4",
+    "apps/vaultfleet/app.yaml": "8813d550221bc0b6fe0c2bc770ff797967c3418e6c86840ef6c5242e34f79501",
+    "apps/vaultfleet/versions/0.5.11-1/compose.yaml": "3db8dbe15689e3c55103db6d580e11d9c87600fc73b71b5277b22d8e4ac879c6",
+    "apps/vaultfleet/versions/0.5.11-1/template.yaml": "36381860dcaf819aafed58820d14b467ea2ffd9d6d526617cd3bdd2917fc4cd2",
+    "apps/vps-steward/app.yaml": "42822810097643ebf399fe51fcd683e6ce746b47a8a23a78d55a79afc884e6ff",
+    "apps/vps-steward/versions/0.1.1-1/compose.yaml": "c8d8ba2ae77a4004b7c8ac3d7f1426b0bc1e3f5a33d69e98bf7629907e11017a",
+    "apps/vps-steward/versions/0.1.1-1/template.yaml": "0309f1f99bf3136504c8f482f395329380a7daa044891dae87f63f7643fcdbc2"
+  }
+}

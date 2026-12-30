@@ -1,0 +1,8 @@
+name: OLLM Gateway
+description: 支持内置或已有 PostgreSQL 的 OLLM 网关（镜像为私有，安装前须在节点执行 docker login ghcr.io）
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

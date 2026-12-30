@@ -1,0 +1,23 @@
+services:
+  metapi:
+    image: 1467078763/metapi:v1.4.2
+    environment:
+      ACCOUNT_CREDENTIAL_SECRET: ${ACCOUNT_CREDENTIAL_SECRET:?}
+      AUTH_TOKEN: ${AUTH_TOKEN:?}
+      PROXY_TOKEN: ${PROXY_TOKEN:?}
+      CHECKIN_CRON: ${CHECKIN_CRON:-0 8 * * *}
+      BALANCE_REFRESH_CRON: ${BALANCE_REFRESH_CRON:-0 * * * *}
+      PORT: "4000"
+      DATA_DIR: /app/data
+      TZ: ${TZ:-Asia/Shanghai}
+      NODE_ENV: production
+    volumes:
+      - ./storage/data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:4000/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    expose: ["4000"]

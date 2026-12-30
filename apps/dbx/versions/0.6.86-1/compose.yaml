@@ -1,0 +1,26 @@
+services:
+  dbx:
+    image: t8y2/dbx:0.6.86
+    pull_policy: always
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      DBX_PASSWORD: ${DBX_PASSWORD:?}
+      DBX_DATA_DIR: /app/data
+      DBX_PORT: "4224"
+      DBX_PUBLIC_BASE_PATH: ${DBX_PUBLIC_BASE_PATH:-/}
+      DBX_WEB_MCP_TOKEN: ${DBX_WEB_MCP_TOKEN:?}
+      DBX_WEB_MCP_ALLOWED_HOSTS: ${DBX_WEB_MCP_ALLOWED_HOSTS:?}
+      DBX_BACKUP_ROOT: /app/backups
+    volumes:
+      - ./storage/data:/app/data
+      - ./storage/backups:/app/backups
+    stop_grace_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+    restart: unless-stopped
+    expose: ["4224"]

@@ -1,0 +1,104 @@
+services:
+  memory-core:
+    image: agentmemory/memory-core:1.0.4
+    environment:
+      TZ: Asia/Shanghai
+      TDAI_GATEWAY_CONFIG: /data/config/tdai-gateway.yaml
+      TDAI_GATEWAY_HOST: 0.0.0.0
+      TDAI_GATEWAY_PORT: "8420"
+      TDAI_GATEWAY_API_KEY: ${TDAI_GATEWAY_API_KEY}
+      TDAI_DATA_DIR: /data/tdai-memory
+      STORE_MODE: sqlite
+      TDAI_LLM_BASE_URL: ${MEMORY_LLM_BASE_URL:?}
+      TDAI_LLM_API_KEY: ${MEMORY_LLM_API_KEY:?}
+      TDAI_LLM_MODEL: ${MEMORY_LLM_MODEL:?}
+      MEMORY_PROMPT_MODE: ${MEMORY_PROMPT_MODE:-code}
+    volumes:
+      - ./storage/core:/data/tdai-memory:Z
+      - ./storage/conf/tdai-gateway.yaml:/data/config/tdai-gateway.yaml:ro,Z
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8420/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 60s
+    restart: unless-stopped
+  admin-init:
+    image: agentmemory/memory-core:1.0.4
+    entrypoint: ["node", "/opt/server-setup/init-admin.cjs"]
+    command: []
+    environment:
+      MEMORY_CORE_ADMIN_USERNAME: ${MEMORY_CORE_ADMIN_USERNAME:-admin}
+    volumes:
+      - ./storage/admin:/data/admin:Z
+      - ./storage/scripts:/opt/server-setup:ro,z
+    depends_on:
+      memory-core:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    restart: "no"
+  memory-hub:
+    image: agentmemory/memory-hub:1.0.4
+    environment:
+      TZ: Asia/Shanghai
+      PANEL_PORT: "8125"
+      KNOWLEDGE_PORT: "8424"
+      KNOWLEDGE_PUBLIC_BASE_URL: http://memory-hub:8424/v3
+      KNOWLEDGE_SERVICE_KEY: ${KNOWLEDGE_SERVICE_KEY:?}
+      KNOWLEDGE_AUTH_TOKEN: ${KNOWLEDGE_SERVICE_KEY:?}
+      REMOTE_INSTANCE_ID: default
+      REMOTE_INSTANCE_NAME: default
+      REMOTE_INSTANCE_URL: http://memory-core:8420
+      REMOTE_INSTANCE_KEY: ${KNOWLEDGE_SERVICE_KEY:?}
+      REMOTE_INSTANCE_PROXY_URL: ${MEMORY_HUB_PROXY_PUBLIC_URL:?}
+      LLM_MODE: custom
+      LLM_PROTOCOL: openai
+      LLM_BASE_URL: ${MEMORY_LLM_BASE_URL:?}
+      LLM_API_KEY: ${MEMORY_LLM_API_KEY:?}
+      LLM_MODEL: ${MEMORY_LLM_MODEL:?}
+      KNOWLEDGE_LLM_BINDING_SYNC: "0"
+    volumes:
+      - ./storage/hub:/data/knowledge:Z
+    depends_on:
+      admin-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8125/health >/dev/null && curl -fsS http://127.0.0.1:8424/health >/dev/null"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+      start_period: 45s
+    stop_grace_period: 60s
+    restart: unless-stopped
+    expose: ["8125"]
+  proxy:
+    image: agentmemory/memory-proxy:1.0.4
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - node /opt/server-setup/render-proxy.cjs && exec /usr/bin/tini -- node --import tsx/esm src/index.ts --config /tmp/server-setup-proxy.json
+    user: "10001:10001"
+    environment:
+      TZ: Asia/Shanghai
+      PROXY_UPSTREAM_URL: ${PROXY_UPSTREAM_URL:?}
+      PROXY_UPSTREAM_API_KEY: ${PROXY_UPSTREAM_API_KEY:?}
+      KNOWLEDGE_SERVICE_KEY: ${KNOWLEDGE_SERVICE_KEY:?}
+      TDAI_PROXY_ADMIN_API_KEY: ${PROXY_ADMIN_API_KEY:?}
+      PROXY_DB_PATH: /data/tdai-memory-proxy/proxy.db
+    volumes:
+      - ./storage/proxy:/data/tdai-memory-proxy:Z
+      - ./storage/conf/proxy.json:/opt/server-setup-proxy.json:ro,Z
+      - ./storage/scripts:/opt/server-setup:ro,z
+    depends_on:
+      memory-hub:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8096/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 60s
+    restart: unless-stopped
+    expose: ["8096"]

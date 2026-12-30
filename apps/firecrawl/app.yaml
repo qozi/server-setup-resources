@@ -1,0 +1,8 @@
+name: Firecrawl
+description: 网页抓取与结构化提取引擎（内置全套队列与抓取服务）
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

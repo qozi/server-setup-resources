@@ -1,0 +1,8 @@
+name: Octopus
+description: 多渠道大模型聚合与分发网关
+category: application
+icon: ""
+website: ""
+architectures:
+  - amd64
+  - arm64

@@ -1,0 +1,42 @@
+schema_version: 1
+groups:
+  - id: basic
+    label: 基本设置
+    advanced: false
+params:
+  - key: RUN_ARIA2
+    label: 启用 Aria2
+    group: basic
+    type: boolean
+    description: 是否随 Alist 一同运行 aria2（仅在使用预装 aria2 的镜像变体时生效） false 不启用下载组件，true 尝试启用；与镜像能力不匹配时不能仅靠开关安装组件。
+    default: "false"
+    required: false
+    sensitive: false
+    immutable: false
+    advanced: false
+    min_length: null
+    max_length: null
+    min: null
+    max: null
+    pattern: ""
+    choices: []
+    visible_when: {}
+    generate: null
+ports:
+  - id: web
+    service: alist-server
+    container: 5244
+    default: 15244
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions: []
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: false

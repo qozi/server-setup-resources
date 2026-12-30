@@ -1,0 +1,17 @@
+services:
+  any-auto-register:
+    image: ghcr.io/lxf746/any-auto-register:1.0.23
+    environment:
+      TZ: Asia/Shanghai
+      DISPLAY: :99
+      APP_PASSWORD: ${APP_PASSWORD:?}
+    volumes:
+      - ./storage/data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import socket,sys; s=socket.socket(); s.settimeout(5); s.connect(('127.0.0.1',8000)); s.close()\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: always
+    expose: ["8000"]

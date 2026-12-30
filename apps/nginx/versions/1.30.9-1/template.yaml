@@ -1,0 +1,31 @@
+schema_version: 1
+groups: []
+params: []
+ports:
+  - id: http
+    service: nginx-server
+    container: 80
+    default: 80
+    protocol: tcp
+    web: true
+  - id: https
+    service: nginx-server
+    container: 443
+    default: 443
+    protocol: tcp
+    web: true
+dependencies: []
+storage:
+  permissions:
+    - path: ssl
+      owner: 0
+      group: 0
+      mode: "0750"
+  allowed_mounts: []
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  docker: ""
+  compose: ""
+proxy: true
